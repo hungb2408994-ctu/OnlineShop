@@ -165,7 +165,8 @@
                     categoryId=${selectedCategoryId},
                     keyword=${keyword},
                     minPrice=${minPrice},
-                    maxPrice=${maxPrice}
+                    maxPrice=${maxPrice},
+                    size=${pageSize}
                 )}"
               class="sort-option"
               th:classappend="${sort == null} ? ' active' : ''"
@@ -179,7 +180,8 @@
                     keyword=${keyword},
                     categoryId=${selectedCategoryId},
                     minPrice=${minPrice},
-                    maxPrice=${maxPrice}
+                    maxPrice=${maxPrice},
+                    size=${pageSize}
                 )}"
               class="sort-option"
               th:classappend="${sort == 'newest'} ? ' active' : ''"
@@ -193,7 +195,8 @@
                     keyword=${keyword},
                     minPrice=${minPrice},
                     maxPrice=${maxPrice},
-                    sort='price-asc'
+                    sort='price-asc',
+                    size=${pageSize}
                 )}"
               class="sort-option"
               th:classappend="${sort == 'price-asc'} ? ' active' : ''"
@@ -207,7 +210,8 @@
                     keyword=${keyword},
                     minPrice=${minPrice},
                     maxPrice=${maxPrice},
-                    sort='price-desc'
+                    sort='price-desc',
+                    size=${pageSize}
                 )}"
               class="sort-option"
               th:classappend="${sort == 'price-desc'} ? ' active' : ''"
@@ -221,7 +225,8 @@
                     keyword=${keyword},
                     minPrice=${minPrice},
                     maxPrice=${maxPrice},
-                    sort='best-selling'
+                    sort='best-selling',
+                    size=${pageSize}
                 )}"
               class="sort-option"
               th:classappend="${sort == 'best-selling'} ? ' active' : ''"
@@ -229,6 +234,61 @@
               Bán chạy nhất
             </a>
           </div>
+
+          <form class="page-size-form" method="get" th:action="@{/products}">
+            <input
+              type="hidden"
+              name="categoryId"
+              th:value="${selectedCategoryId}"
+              th:if="${selectedCategoryId != null}"
+            />
+            <input
+              type="hidden"
+              name="keyword"
+              th:value="${keyword}"
+              th:if="${keyword != null and !keyword.isEmpty()}"
+            />
+            <input
+              type="hidden"
+              name="minPrice"
+              th:value="${minPrice}"
+              th:if="${minPrice != null}"
+            />
+            <input
+              type="hidden"
+              name="maxPrice"
+              th:value="${maxPrice}"
+              th:if="${maxPrice != null}"
+            />
+            <input
+              type="hidden"
+              name="sort"
+              th:value="${sort}"
+              th:if="${sort != null}"
+            />
+            <input type="hidden" name="page" value="0" />
+
+            <label for="productsPageSize" class="page-size-label">Hiển thị</label>
+            <select
+              id="productsPageSize"
+              name="size"
+              class="page-size-select"
+              onchange="this.form.submit()"
+            >
+              <option value="6" th:selected="${pageSize == 6}">6 / trang</option>
+              <option value="9" th:selected="${pageSize == 9}">9 / trang</option>
+              <option value="12" th:selected="${pageSize == 12}">12 / trang</option>
+              <option value="18" th:selected="${pageSize == 18}">18 / trang</option>
+              <option value="24" th:selected="${pageSize == 24}">24 / trang</option>
+              <option value="36" th:selected="${pageSize == 36}">36 / trang</option>
+              <option
+                th:if="${pageSize != 6 and pageSize != 9 and pageSize != 12 and pageSize != 18 and pageSize != 24 and pageSize != 36}"
+                th:value="${pageSize}"
+                th:text="${pageSize + ' / trang'}"
+                selected
+              ></option>
+            </select>
+          </form>
         </div>
 
         <!-- SEARCH AND FILTER -->
@@ -245,6 +305,13 @@
             name="categoryId"
             th:value="${selectedCategoryId}"
             th:if="${selectedCategoryId != null}"
+          />
+
+          <input
+            type="hidden"
+            name="size"
+            th:value="${pageSize}"
+            th:if="${pageSize != null}"
           />
 
           <input

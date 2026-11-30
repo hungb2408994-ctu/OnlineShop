@@ -225,41 +225,9 @@
             <p>Khám phá các thiết bị đang được ưa chuộng nhất tại Online Shop.</p>
           </div>
 
-          <div class="section-heading-actions">
-            <form class="page-size-form" method="get" th:action="@{/#featured-products}">
-              <input
-                type="hidden"
-                name="categoryId"
-                th:value="${selectedCategoryId}"
-                th:if="${selectedCategoryId != null}"
-              />
-              <input type="hidden" name="page" value="0" />
-
-              <label for="featuredPageSize" class="page-size-label">Hiển thị</label>
-              <select
-                id="featuredPageSize"
-                name="size"
-                class="page-size-select"
-                onchange="this.form.submit()"
-              >
-                <option value="6" th:selected="${pageSize == 6}">6 / trang</option>
-                <option value="9" th:selected="${pageSize == 9}">9 / trang</option>
-                <option value="12" th:selected="${pageSize == 12}">12 / trang</option>
-                <option value="18" th:selected="${pageSize == 18}">18 / trang</option>
-                <option value="24" th:selected="${pageSize == 24}">24 / trang</option>
-                <option
-                  th:if="${pageSize != 6 and pageSize != 9 and pageSize != 12 and pageSize != 18 and pageSize != 24}"
-                  th:value="${pageSize}"
-                  th:text="${pageSize + ' / trang'}"
-                  selected
-                ></option>
-              </select>
-            </form>
-
-            <a href="/products" class="btn-ghost">
-              Xem tất cả →
-            </a>
-          </div>
+          <a href="/products" class="btn-ghost">
+            Xem tất cả →
+          </a>
         </div>
 
         <div class="products" th:if="${not #lists.isEmpty(products)}">
@@ -301,80 +269,6 @@
             </div>
           </a>
         </div>
-
-        <!-- Pagination -->
-        <nav class="pagination" aria-label="Phân trang sản phẩm nổi bật" th:if="${totalPages > 1}">
-          <a
-            th:href="@{/#featured-products(
-                page=0,
-                size=${pageSize},
-                categoryId=${selectedCategoryId}
-            )}"
-            class="pagination-btn"
-            th:classappend="${currentPage == 0} ? ' disabled' : ''"
-          >
-            &laquo; Đầu
-          </a>
-
-          <a
-            th:if="${hasPrevious}"
-            th:href="@{/#featured-products(
-                page=${currentPage - 1},
-                size=${pageSize},
-                categoryId=${selectedCategoryId}
-            )}"
-            class="pagination-btn"
-            aria-label="Trang trước"
-          >
-            &lsaquo;
-          </a>
-
-          <th:block th:each="i, stat : ${visiblePages}">
-            <span
-              class="pagination-ellipsis"
-              th:if="${stat.index > 0 and i - visiblePages[stat.index - 1] > 1}"
-            >
-              ...
-            </span>
-
-            <a
-              th:href="@{/#featured-products(
-                  page=${i},
-                  size=${pageSize},
-                  categoryId=${selectedCategoryId}
-              )}"
-              th:text="${i + 1}"
-              class="pagination-btn"
-              th:classappend="${i == currentPage} ? ' active' : ''"
-            >
-            </a>
-          </th:block>
-
-          <a
-            th:if="${hasNext}"
-            th:href="@{/#featured-products(
-                page=${currentPage + 1},
-                size=${pageSize},
-                categoryId=${selectedCategoryId}
-            )}"
-            class="pagination-btn"
-            aria-label="Trang sau"
-          >
-            &rsaquo;
-          </a>
-
-          <a
-            th:href="@{/#featured-products(
-                page=${totalPages - 1},
-                size=${pageSize},
-                categoryId=${selectedCategoryId}
-            )}"
-            class="pagination-btn"
-            th:classappend="${currentPage == totalPages - 1} ? ' disabled' : ''"
-          >
-            Cuối &raquo;
-          </a>
-        </nav>
 
         <div class="empty" th:if="${#lists.isEmpty(products)}">
           <h3>Hiện chưa có sản phẩm nào.</h3>

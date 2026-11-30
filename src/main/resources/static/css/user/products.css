@@ -228,6 +228,39 @@
   box-shadow: var(--shadow-subtle);
 }
 
+.page-size-form {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-left: auto;
+}
+
+.page-size-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.page-size-select {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-full);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.page-size-select:hover,
+.page-size-select:focus {
+  border-color: var(--color-ink-deep);
+  outline: none;
+}
+
 /* ==========================================================================
    FILTER FORM (text-input + button-primary + button-ghost)
    ========================================================================== */
@@ -590,6 +623,10 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     padding-bottom: 4px;
+  }
+
+  .page-size-form {
+    margin-left: 0;
   }
 
   .products {
