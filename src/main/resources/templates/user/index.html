@@ -3,37 +3,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Online Shop</title>
+    <title>Online Shop — Thiết bị công nghệ chính hãng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/meta-tokens.css}" />
     <link rel="stylesheet" th:href="@{/css/user/home.css}" />
     <link rel="stylesheet" th:href="@{/css/user/profile.css}" />
   </head>
 
   <body>
+    <!-- PROMO BANNER -->
+    <div class="promo-banner">
+      <div class="container promo-banner-inner">
+        <span class="badge-promo-yellow">Ưu đãi</span>
+        <span>Miễn phí giao hàng 2 ngày &amp; đổi trả 30 ngày cho toàn bộ thiết bị chính hãng.</span>
+        <a href="/products" class="promo-banner-link">Khám phá ngay →</a>
+      </div>
+    </div>
+
     <!-- HEADER -->
     <header class="site-header">
-      <div class="container navbar">
-        <a href="/" class="logo">
-          <span class="logo-icon">✣</span>
+      <div class="container meta-navbar">
+        <a href="/" class="meta-brand">
+          <span class="meta-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <path d="M11.5 18C6.8 18 3.5 14.8 3.5 10.5C3.5 6.8 6.4 4 10.2 4C14.7 4 17.8 9.2 20 12C22.2 14.8 25.3 20 29.8 20C33.6 20 36.5 17.2 36.5 13.5C36.5 9.2 33.2 6 28.5 6C24.4 6 21.8 9.2 20 12C18.2 14.8 15.6 18 11.5 18Z" />
+            </svg>
+          </span>
           <span>ONLINE SHOP</span>
         </a>
 
-        <nav class="nav-menu">
-          <a href="/" class="active">Trang chủ</a>
-          <a href="/products">Sản phẩm</a>
-          <a href="#categories">Danh mục</a>
-          <a href="#contact">Liên hệ</a>
+        <nav class="meta-nav-pills" id="primaryNavPills" aria-label="Điều hướng chính">
+          <a href="/" class="btn-pill-tab active" aria-current="page">Trang chủ</a>
+          <a href="/products" class="btn-pill-tab">Sản phẩm</a>
+          <a href="#categories" class="btn-pill-tab">Danh mục</a>
+          <a href="#why-buy" class="btn-pill-tab">Cam kết</a>
         </nav>
 
-        <div class="nav-actions">
+        <div class="meta-nav-actions">
           <a href="/login" class="account-link" id="accountLink">
-            <span class="account-icon"></span>
+            <span class="account-icon">♙</span>
             <span class="account-info">
               Đăng nhập
               <small>Đăng ký</small>
             </span>
           </a>
 
-          <!-- ICON THÔNG BÁO -->
           <a
             href="/notifications"
             class="notification-link header-notification"
@@ -52,215 +71,357 @@
             </svg>
           </a>
 
-          <a href="/cart" class="cart-link header-cart">
-            <span class="cart-icon">🛒</span>
-            <span> Giỏ hàng của bạn </span>
+          <a href="/cart" class="cart-link header-cart" aria-label="Giỏ hàng">
+            <span class="cart-icon" aria-hidden="true">🛒</span>
+            <span>Giỏ hàng</span>
           </a>
+
+          <button
+            type="button"
+            class="mobile-menu-toggle"
+            id="mobileMenuToggle"
+            aria-label="Mở menu"
+            aria-expanded="false"
+            aria-controls="primaryNavPills"
+          >
+            ☰
+          </button>
         </div>
       </div>
     </header>
 
     <!-- MAIN CONTENT -->
-    <main class="container home-layout">
-      <!-- LEFT CATEGORY SIDEBAR -->
-      <aside class="category-sidebar" id="categories">
-        <div class="sidebar-heading">
-          <h2>Danh mục sản phẩm</h2>
-        </div>
-
-        <div class="category-list">
-          <a href="/products" class="sidebar-category">
-            <span class="sidebar-category-icon">▣</span>
-            <span>Tất cả sản phẩm</span>
-          </a>
-
-          <a
-            th:each="category : ${categories}"
-            th:href="@{/products(categoryId=${category.id})}"
-            class="sidebar-category"
-          >
-            <span class="sidebar-category-icon">▦</span>
-
-            <span th:text="${category.name}"> Tên danh mục </span>
-          </a>
-        </div>
-      </aside>
-
-      <!-- RIGHT CONTENT -->
-      <div class="home-content">
-        <!-- HERO BANNER -->
-        <section class="hero">
-          <!-- HERO TEXT -->
-          <div class="hero-content">
-            <span class="hero-label"> ONLINE SHOP - TECHNOLOGY STORE </span>
-
-            <h1>
-              Nâng cấp trải nghiệm
-              <span>công nghệ của bạn</span>
-            </h1>
-
-            <p>
-              Khám phá smartphone, laptop và các thiết bị công nghệ chính hãng
-              với mức giá hấp dẫn tại Online Shop.
-            </p>
-
-            <div class="hero-actions">
-              <a href="/products" class="hero-button">
-                Mua sắm ngay
-                <span>→</span>
-              </a>
-
-              <a href="#featured-products" class="hero-secondary-button">
-                Khám phá sản phẩm
-              </a>
-            </div>
-
-            <div class="hero-benefits">
-              <span>✓ Sản phẩm đa dạng</span>
-              <span>✓ Giá cả hợp lý</span>
-            </div>
+    <main class="container home-main">
+      <!-- HERO BAND -->
+      <section class="hero-band-marketing">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="badge-promo-yellow">Thế hệ mới 2026</span>
           </div>
 
-          <!-- PRODUCT SHOWCASE -->
-          <div class="hero-visual" th:if="${not #lists.isEmpty(products)}">
-            <!-- SẢN PHẨM CHÍNH: IPHONE -->
-            <a
-              th:href="@{/products/{id}(id=${product.id})}"
-              class="hero-main-product"
-              th:each="product, productStat : ${heroProducts}"
-              th:if="${productStat.index == 0}"
-            >
-              <span class="hero-product-label"> SẢN PHẨM NỔI BẬT </span>
+          <p class="hero-subhead-light">Thiết kế cho tương lai</p>
 
+          <h1>Nâng cấp trải nghiệm công nghệ của bạn</h1>
+
+          <p class="hero-subtitle">
+            Khám phá smartphone, laptop và thiết bị công nghệ chính hãng với hiệu năng vượt trội và dịch vụ hậu mãi chuẩn mực.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/products" class="btn-primary">
+              Mua sắm ngay
+            </a>
+
+            <a href="#featured-products" class="btn-secondary">
+              Khám phá sản phẩm
+            </a>
+          </div>
+
+          <div class="hero-benefits">
+            <span class="hero-benefit-item">
+              <span class="hero-benefit-dot" aria-hidden="true"></span>
+              Sản phẩm chính hãng 100%
+            </span>
+            <span class="hero-benefit-item">
+              <span class="hero-benefit-dot" aria-hidden="true"></span>
+              Giao hàng miễn phí trong 2 ngày
+            </span>
+          </div>
+        </div>
+
+        <!-- PRODUCT SHOWCASE -->
+        <div class="hero-visual" th:if="${not #lists.isEmpty(products)}">
+          <a
+            th:href="@{/products/{id}(id=${product.id})}"
+            class="hero-main-product"
+            th:each="product, productStat : ${heroProducts}"
+            th:if="${productStat.index == 0}"
+          >
+            <div class="hero-product-badge-row">
+              <span class="hero-product-tag">Nổi bật</span>
+              <span class="badge-success">Có sẵn</span>
+            </div>
+
+            <div class="hero-main-thumb">
               <img
                 th:if="${product.imageUrl != null and !product.imageUrl.isEmpty()}"
                 th:src="${product.imageUrl}"
                 th:alt="${product.name}"
               />
-
               <img
                 th:unless="${product.imageUrl != null and !product.imageUrl.isEmpty()}"
-                src="https://placehold.co/300x250/f8fafc/2563eb?text=Product"
+                src="https://placehold.co/360x280/f1f4f7/0a1317?text=Product"
                 alt="Product"
               />
+            </div>
 
-              <div class="hero-main-product-info">
-                <h3 th:text="${product.name}">Tên sản phẩm</h3>
+            <div class="hero-main-product-info">
+              <h3 th:text="${product.name}">Tên sản phẩm</h3>
+              <p>
+                <span th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}"></span>
+                ₫
+              </p>
+            </div>
+          </a>
 
-                <p>
-                  <span
-                    th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}"
-                  ></span>
-                  VND
-                </p>
-              </div>
-            </a>
-
-            <!-- HAI SẢN PHẨM PHỤ -->
-            <div class="hero-product-stack">
-              <a
-                th:each="product, productStat : ${heroProducts}"
-                th:if="${productStat.index > 0 and productStat.index < 3}"
-                th:href="@{/products/{id}(id=${product.id})}"
-                class="hero-mini-product"
-              >
+          <div class="hero-product-stack">
+            <a
+              th:each="product, productStat : ${heroProducts}"
+              th:if="${productStat.index > 0 and productStat.index < 3}"
+              th:href="@{/products/{id}(id=${product.id})}"
+              class="hero-mini-product"
+            >
+              <div class="hero-mini-thumb">
                 <img
                   th:if="${product.imageUrl != null and !product.imageUrl.isEmpty()}"
                   th:src="${product.imageUrl}"
                   th:alt="${product.name}"
                 />
-
                 <img
                   th:unless="${product.imageUrl != null and !product.imageUrl.isEmpty()}"
-                  src="https://placehold.co/100x100/f8fafc/2563eb?text=Product"
+                  src="https://placehold.co/160x160/f1f4f7/0a1317?text=Product"
                   alt="Product"
                 />
-
-                <div>
-                  <h4 th:text="${product.name}">Tên sản phẩm</h4>
-
-                  <span class="hero-mini-link"> Khám phá ngay → </span>
-                </div>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <!-- FEATURED PRODUCTS -->
-        <section class="products-section" id="featured-products">
-          <div class="section-heading">
-            <div>
-              <span class="section-label">GỢI Ý DÀNH CHO BẠN</span>
-              <h2>Sản phẩm nổi bật</h2>
-              <p>Khám phá các sản phẩm đang được bán tại cửa hàng.</p>
-            </div>
-
-            <a href="/products" class="view-all-link">
-              Xem tất cả
-              <span>→</span>
-            </a>
-          </div>
-
-          <!-- PRODUCT LIST -->
-          <div class="products" th:if="${not #lists.isEmpty(products)}">
-            <a
-              class="product-card"
-              th:each="product : ${products}"
-              th:href="@{/products/{id}(id=${product.id})}"
-            >
-              <div class="product-image">
-                <img
-                  th:if="${product.imageUrl != null and !product.imageUrl.isEmpty()}"
-                  th:src="${product.imageUrl}"
-                  th:alt="${product.name}"
-                />
-
-                <img
-                  th:unless="${product.imageUrl != null and !product.imageUrl.isEmpty()}"
-                  src="https://placehold.co/300x200?text=No+Image"
-                  alt="No image"
-                />
               </div>
 
-              <div class="product-info">
-                <h3 th:text="${product.name}">Tên sản phẩm</h3>
+              <div>
+                <h4 th:text="${product.name}">Tên sản phẩm</h4>
+                <span class="hero-mini-link">Xem chi tiết →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
 
-                <p class="product-description" th:text="${product.description}">
-                  Mô tả sản phẩm
-                </p>
+      <!-- CATEGORY PILL BAR -->
+      <section class="category-strip-section" id="categories">
+        <div class="category-strip-header">
+          <h2>Danh mục sản phẩm</h2>
+          <a href="/products" class="btn-ghost">Tất cả danh mục</a>
+        </div>
 
+        <div class="category-pill-list">
+          <a href="/products" class="btn-pill-tab active">
+            Tất cả sản phẩm
+          </a>
+
+          <a
+            th:each="category : ${categories}"
+            th:href="@{/products(categoryId=${category.id})}"
+            class="btn-pill-tab"
+            th:text="${category.name}"
+          >
+            Danh mục
+          </a>
+        </div>
+      </section>
+
+      <!-- FEATURED PRODUCTS -->
+      <section class="products-section" id="featured-products">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Gợi ý dành cho bạn</p>
+            <h2>Sản phẩm nổi bật</h2>
+            <p>Khám phá các thiết bị đang được ưa chuộng nhất tại Online Shop.</p>
+          </div>
+
+          <a href="/products" class="btn-ghost">
+            Xem tất cả →
+          </a>
+        </div>
+
+        <div class="products" th:if="${not #lists.isEmpty(products)}">
+          <a
+            class="product-card"
+            th:each="product : ${products}"
+            th:href="@{/products/{id}(id=${product.id})}"
+          >
+            <div class="product-image">
+              <img
+                th:if="${product.imageUrl != null and !product.imageUrl.isEmpty()}"
+                th:src="${product.imageUrl}"
+                th:alt="${product.name}"
+              />
+              <img
+                th:unless="${product.imageUrl != null and !product.imageUrl.isEmpty()}"
+                src="https://placehold.co/320x320/f1f4f7/0a1317?text=No+Image"
+                alt="No image"
+              />
+            </div>
+
+            <div class="product-info">
+              <h3 th:text="${product.name}">Tên sản phẩm</h3>
+
+              <p class="product-description" th:text="${product.description}">
+                Mô tả sản phẩm
+              </p>
+
+              <div class="product-card-footer">
                 <p class="price">
-                  <span
-                    th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}"
-                  ></span>
-                  VND
+                  <span th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}"></span>
+                  ₫
                 </p>
 
                 <p class="stock">
-                  Còn hàng:
-                  <span th:text="${product.quantity}"></span>
+                  Còn <span th:text="${product.quantity}">0</span>
                 </p>
               </div>
-            </a>
+            </div>
+          </a>
+        </div>
+
+        <div class="empty" th:if="${#lists.isEmpty(products)}">
+          <h3>Hiện chưa có sản phẩm nào.</h3>
+          <p>Vui lòng quay lại sau nhé!</p>
+        </div>
+      </section>
+
+      <!-- DARK PROMO STRIP -->
+      <section class="promo-strip-section">
+        <div class="card-promo-strip">
+          <div class="promo-strip-copy">
+            <p class="promo-kicker">Trải nghiệm mua sắm liền mạch</p>
+            <h2>Công nghệ chính hãng, giao tận tay</h2>
+            <p>
+              Chọn cấu hình, theo dõi đơn hàng trực tuyến và nhận hỗ trợ bảo hành minh bạch từ đội ngũ Online Shop.
+            </p>
           </div>
 
-          <!-- EMPTY PRODUCTS -->
-          <div class="empty" th:if="${#lists.isEmpty(products)}">
-            <h3>Hiện chưa có sản phẩm nào.</h3>
-            <p>Vui lòng quay lại sau nhé!</p>
+          <div class="promo-strip-actions">
+            <a href="/products" class="btn-inverse-primary">Khám phá ngay</a>
+            <a href="/my-orders" class="btn-inverse-secondary">Theo dõi đơn hàng</a>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      <!-- WHY BUY ROW -->
+      <section class="why-buy-section" id="why-buy">
+        <div class="why-buy-header">
+          <p class="section-kicker">Tiêu chuẩn dịch vụ</p>
+          <h2>Tại sao chọn Online Shop</h2>
+        </div>
+
+        <div class="feature-icon-row">
+          <article class="why-buy-tile">
+            <svg class="why-buy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="1" y="3" width="15" height="13" rx="2"></rect>
+              <path d="M16 8h4l3 3v5h-7V8z"></path>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            <h3>Giao hàng nhanh 2 ngày</h3>
+            <p>Miễn phí vận chuyển toàn quốc với đóng gói chống sốc tiêu chuẩn.</p>
+          </article>
+
+          <article class="why-buy-tile">
+            <svg class="why-buy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <h3>Đổi trả miễn phí 30 ngày</h3>
+            <p>Hỗ trợ đổi mới hoặc hoàn tiền nhanh chóng nếu phát sinh lỗi kỹ thuật.</p>
+          </article>
+
+          <article class="why-buy-tile">
+            <svg class="why-buy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <h3>Bảo hành an tâm 12 tháng</h3>
+            <p>Sản phẩm phân phối chính thức, đầy đủ hóa đơn và chứng nhận bảo hành.</p>
+          </article>
+
+          <article class="why-buy-tile">
+            <svg class="why-buy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <path d="M2 10h20"></path>
+            </svg>
+            <h3>Thanh toán minh bạch</h3>
+            <p>Kiểm tra đơn hàng rõ ràng trước khi xác nhận đặt mua trực tuyến.</p>
+          </article>
+        </div>
+      </section>
     </main>
 
     <!-- FOOTER -->
-    <footer id="contact" class="site-footer">
+    <footer id="contact" class="footer-region">
       <div class="container">
-        <p>© 2026 Online Shop. All rights reserved.</p>
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a href="/" class="meta-brand">
+              <span class="meta-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                  <path d="M11.5 18C6.8 18 3.5 14.8 3.5 10.5C3.5 6.8 6.4 4 10.2 4C14.7 4 17.8 9.2 20 12C22.2 14.8 25.3 20 29.8 20C33.6 20 36.5 17.2 36.5 13.5C36.5 9.2 33.2 6 28.5 6C24.4 6 21.8 9.2 20 12C18.2 14.8 15.6 18 11.5 18Z" />
+                </svg>
+              </span>
+              <span>ONLINE SHOP</span>
+            </a>
+            <p class="footer-brand-desc">
+              Cửa hàng thiết bị công nghệ chính hãng với trải nghiệm mua sắm tối giản, minh bạch và đáng tin cậy.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3>Mua sắm</h3>
+            <ul>
+              <li><a href="/products">Tất cả sản phẩm</a></li>
+              <li><a href="/products?sort=newest">Sản phẩm mới</a></li>
+              <li><a href="/products?sort=best-selling">Bán chạy nhất</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Tài khoản</h3>
+            <ul>
+              <li><a href="/cart">Giỏ hàng</a></li>
+              <li><a href="/my-orders">Đơn hàng của tôi</a></li>
+              <li><a href="/notifications">Thông báo</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Hỗ trợ</h3>
+            <ul>
+              <li><a href="#why-buy">Chính sách bảo hành</a></li>
+              <li><a href="#why-buy">Vận chuyển &amp; Đổi trả</a></li>
+              <li><a href="/login">Đăng nhập tài khoản</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Liên hệ</h3>
+            <ul>
+              <li><a href="mailto:support@onlineshop.vn">support@onlineshop.vn</a></li>
+              <li><span>Hotline: 1900 1000</span></li>
+              <li><span>TP. Hồ Chí Minh, Việt Nam</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 Online Shop. All rights reserved.</p>
+          <div class="footer-legal">
+            <span>Tiếng Việt (VN)</span>
+            <span>Điều khoản sử dụng</span>
+            <span>Chính sách bảo mật</span>
+          </div>
+        </div>
       </div>
     </footer>
 
     <script th:src="@{/js/session.js}"></script>
     <script th:src="@{/js/header.js}"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const toggle = document.getElementById("mobileMenuToggle");
+        const nav = document.getElementById("primaryNavPills");
+        if (toggle && nav) {
+          toggle.addEventListener("click", function () {
+            const isOpen = nav.classList.toggle("is-open");
+            toggle.setAttribute("aria-expanded", String(isOpen));
+          });
+        }
+      });
+    </script>
   </body>
 </html>

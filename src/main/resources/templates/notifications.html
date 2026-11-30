@@ -1,97 +1,100 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Thông báo - Online Shop</title>
 
-    <link rel="stylesheet" th:href="@{/css/user/notifications.css}">
-</head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/meta-tokens.css}" />
+    <link rel="stylesheet" th:href="@{/css/user/notifications.css}" />
+    <link rel="stylesheet" th:href="@{/css/user/profile.css}" />
+  </head>
 
-<body>
-
+  <body>
     <header class="notification-header">
-        <div class="notification-header-inner">
+      <div class="notification-header-inner">
+        <a href="/" class="meta-brand">
+          <span class="meta-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <path d="M11.5 18C6.8 18 3.5 14.8 3.5 10.5C3.5 6.8 6.4 4 10.2 4C14.7 4 17.8 9.2 20 12C22.2 14.8 25.3 20 29.8 20C33.6 20 36.5 17.2 36.5 13.5C36.5 9.2 33.2 6 28.5 6C24.4 6 21.8 9.2 20 12C18.2 14.8 15.6 18 11.5 18Z" />
+            </svg>
+          </span>
+          <span>ONLINE SHOP</span>
+        </a>
 
-            <a href="/" class="notification-logo">
-                Online Shop
-            </a>
+        <nav class="notification-nav">
+          <a href="/" class="btn-pill-tab">Trang chủ</a>
+          <a href="/products" class="btn-pill-tab">Sản phẩm</a>
+          <a href="/my-orders" class="btn-pill-tab">Đơn hàng</a>
 
-            <nav class="notification-nav">
-                <a href="/">Trang chủ</a>
-                <a href="/products">Sản phẩm</a>
-                <a href="/my-orders">Đơn hàng của tôi</a>
+          <a
+            href="/notifications"
+            class="header-notification active"
+            aria-label="Thông báo"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg>
+            <span class="notification-badge" hidden>0</span>
+          </a>
+        </nav>
 
-                <a href="/notifications"
-                   class="header-notification active"
-                   aria-label="Thông báo">
-                    <span class="bell-icon">♧</span>
-                    <span class="notification-badge" hidden>0</span>
-                </a>
-            </nav>
-
-            <div id="headerAccount"></div>
-
-        </div>
+        <div id="headerAccount"></div>
+      </div>
     </header>
 
     <main class="notifications-container">
-
-        <div class="notifications-heading">
-            <div>
-                <h1>Thông báo</h1>
-                <p>Cập nhật thông tin về đơn hàng của bạn.</p>
-            </div>
-
-            <button id="markAllReadBtn"
-                    class="mark-all-btn"
-                    type="button">
-                Đánh dấu tất cả đã đọc
-            </button>
+      <div class="notifications-heading">
+        <div>
+          <h1>Thông báo</h1>
+          <p>Cập nhật mới nhất về trạng thái đơn hàng và tài khoản của bạn.</p>
         </div>
 
-        <div class="notification-summary">
-            <div>
-                <span>Tổng thông báo</span>
-                <strong id="totalNotifications">0</strong>
-            </div>
+        <button id="markAllReadBtn" class="mark-all-btn" type="button">
+          Đánh dấu tất cả đã đọc
+        </button>
+      </div>
 
-            <div>
-                <span>Chưa đọc</span>
-                <strong id="unreadNotifications">0</strong>
-            </div>
+      <div class="notification-summary">
+        <div>
+          <span>Tổng thông báo</span>
+          <strong id="totalNotifications">0</strong>
         </div>
 
-        <div class="notification-list-header">
-            <h2>Danh sách thông báo</h2>
-
-            <span id="notificationCount">
-                0 thông báo
-            </span>
+        <div>
+          <span>Chưa đọc</span>
+          <strong id="unreadNotifications">0</strong>
         </div>
+      </div>
 
-        <div id="notificationMessage"
-             class="notification-message"
-             role="status">
-        </div>
+      <div class="notification-list-header">
+        <h2>Danh sách thông báo</h2>
+        <span id="notificationCount">0 thông báo</span>
+      </div>
 
-        <div id="notificationList"
-             class="notification-list">
+      <div id="notificationMessage" class="notification-message" role="status"></div>
 
-            <div class="notification-loading">
-                Đang tải thông báo...
-            </div>
-
-        </div>
-
+      <div id="notificationList" class="notification-list">
+        <div class="notification-loading">Đang tải thông báo...</div>
+      </div>
     </main>
 
     <script th:src="@{/js/session.js}"></script>
     <script th:src="@{/js/header.js}"></script>
     <script th:src="@{/js/notifications.js}"></script>
-
-</body>
+  </body>
 </html>

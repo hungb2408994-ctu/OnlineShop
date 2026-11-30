@@ -1,83 +1,90 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Thanh toán | Online Shop</title>
-    <link rel="stylesheet" th:href="@{/css/user/checkout.css}">
-</head>
-<body>
 
-<header class="checkout-header">
-    <a href="/" class="logo">✣ ONLINE SHOP</a>
-    <a href="/cart" class="back-link">← Quay lại giỏ hàng</a>
-</header>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/meta-tokens.css}" />
+    <link rel="stylesheet" th:href="@{/css/user/checkout.css}" />
+  </head>
+  <body>
+    <header class="checkout-header">
+      <a href="/" class="meta-brand">
+        <span class="meta-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <path d="M11.5 18C6.8 18 3.5 14.8 3.5 10.5C3.5 6.8 6.4 4 10.2 4C14.7 4 17.8 9.2 20 12C22.2 14.8 25.3 20 29.8 20C33.6 20 36.5 17.2 36.5 13.5C36.5 9.2 33.2 6 28.5 6C24.4 6 21.8 9.2 20 12C18.2 14.8 15.6 18 11.5 18Z" />
+          </svg>
+        </span>
+        <span>ONLINE SHOP</span>
+      </a>
+      <a href="/cart" class="back-link">← Quay lại giỏ hàng</a>
+    </header>
 
-<main class="checkout-container">
-
-    <div class="page-heading">
+    <main class="checkout-container">
+      <div class="page-heading">
         <h1>Xác nhận đặt hàng</h1>
-        <p>Vui lòng kiểm tra thông tin trước khi hoàn tất đơn hàng.</p>
-    </div>
+        <p>Vui lòng kiểm tra thông tin nhận hàng trước khi hoàn tất đơn hàng.</p>
+      </div>
 
-    <div id="checkoutMessage" class="message"></div>
+      <div id="checkoutMessage" class="message"></div>
 
-    <div class="checkout-layout">
-
+      <div class="checkout-layout">
         <section class="checkout-form-section">
-            <h2>Thông tin giao hàng</h2>
+          <h2>Thông tin giao hàng</h2>
 
-            <form id="checkoutForm">
+          <form id="checkoutForm">
+            <label for="fullName">Họ và tên</label>
+            <input type="text" id="fullName" readonly />
 
-                <label for="fullName">Họ và tên</label>
-                <input type="text" id="fullName" readonly>
+            <label for="email">Email</label>
+            <input type="email" id="email" readonly />
 
-                <label for="email">Email</label>
-                <input type="email" id="email" readonly>
+            <label for="shippingAddress">Địa chỉ nhận hàng</label>
+            <textarea
+              id="shippingAddress"
+              rows="4"
+              placeholder="Nhập số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố..."
+              required
+            ></textarea>
 
-                <label for="shippingAddress">Địa chỉ nhận hàng</label>
-                <textarea
-                    id="shippingAddress"
-                    rows="4"
-                    placeholder="Nhập số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố..."
-                    required></textarea>
+            <p class="form-hint">
+              Vui lòng nhập địa chỉ đầy đủ để đơn hàng được giao chính xác trong 2 ngày làm việc.
+            </p>
 
-                <p class="form-hint">
-                    Vui lòng nhập địa chỉ đầy đủ để đơn hàng được giao chính xác.
-                </p>
-
-                <button type="submit" id="placeOrderButton">
-                    Xác nhận đặt hàng
-                </button>
-
-            </form>
+            <button type="submit" id="placeOrderButton">
+              Xác nhận đặt hàng
+            </button>
+          </form>
         </section>
 
         <aside class="order-summary">
-            <h2>Đơn hàng của bạn</h2>
+          <h2>Đơn hàng của bạn</h2>
 
-            <div id="checkoutItems" class="checkout-items">
-                <p>Đang tải sản phẩm...</p>
-            </div>
+          <div id="checkoutItems" class="checkout-items">
+            <p>Đang tải sản phẩm...</p>
+          </div>
 
-            <div class="summary-line">
-                <span>Số lượng sản phẩm</span>
-                <strong id="totalQuantity">0</strong>
-            </div>
+          <div class="summary-line">
+            <span>Số lượng sản phẩm</span>
+            <strong id="totalQuantity">0</strong>
+          </div>
 
-            <div class="summary-line total-line">
-                <span>Tổng thanh toán</span>
-                <strong id="totalAmount">0 ₫</strong>
-            </div>
-
+          <div class="summary-line total-line">
+            <span>Tổng thanh toán</span>
+            <strong id="totalAmount">0 ₫</strong>
+          </div>
         </aside>
+      </div>
+    </main>
 
-    </div>
-
-</main>
-
-<script th:src="@{/js/session.js}"></script>
-<script th:src="@{/js/checkout.js}"></script>
-</body>
+    <script th:src="@{/js/session.js}"></script>
+    <script th:src="@{/js/checkout.js}"></script>
+  </body>
 </html>

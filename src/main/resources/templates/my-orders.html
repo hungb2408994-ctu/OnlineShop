@@ -1,137 +1,146 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Đơn hàng của tôi - Online Shop</title>
 
-    <link rel="stylesheet" th:href="@{/css/user/my-orders.css}">
-    <link rel="stylesheet" th:href="@{/css/user/profile.css}">
-</head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/meta-tokens.css}" />
+    <link rel="stylesheet" th:href="@{/css/user/my-orders.css}" />
+    <link rel="stylesheet" th:href="@{/css/user/profile.css}" />
+  </head>
 
-<body>
-
+  <body>
     <header class="orders-header">
-        <div class="orders-header-inner">
-            <a href="/" class="orders-logo">Online Shop</a>
+      <div class="orders-header-inner">
+        <a href="/" class="meta-brand">
+          <span class="meta-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <path d="M11.5 18C6.8 18 3.5 14.8 3.5 10.5C3.5 6.8 6.4 4 10.2 4C14.7 4 17.8 9.2 20 12C22.2 14.8 25.3 20 29.8 20C33.6 20 36.5 17.2 36.5 13.5C36.5 9.2 33.2 6 28.5 6C24.4 6 21.8 9.2 20 12C18.2 14.8 15.6 18 11.5 18Z" />
+            </svg>
+          </span>
+          <span>ONLINE SHOP</span>
+        </a>
 
-            <nav class="orders-nav">
-                <a href="/">Trang chủ</a>
-                <a href="/products">Sản phẩm</a>
-            </nav>
+        <nav class="orders-nav">
+          <a href="/" class="btn-pill-tab">Trang chủ</a>
+          <a href="/products" class="btn-pill-tab">Sản phẩm</a>
+          <a href="/my-orders" class="btn-pill-tab active" aria-current="page">Đơn hàng</a>
+        </nav>
 
-            <div class="header-account" id="headerAccount">
-                <span class="header-icon">♙</span>
-                <div>
-                    <a href="/login">Đăng nhập</a>
-                    <a href="/register">Đăng ký</a>
-                </div>
-            </div>
+        <div class="meta-nav-actions">
+          <div class="header-account" id="headerAccount">
+            <a href="/login" class="account-link">
+              <span class="account-icon">♙</span>
+              <span>Đăng nhập</span>
+            </a>
+          </div>
 
-            <a href="/cart" class="orders-cart">Giỏ hàng</a>
+          <a href="/cart" class="cart-link header-cart">
+            <span class="cart-icon" aria-hidden="true">🛒</span>
+            <span>Giỏ hàng</span>
+          </a>
         </div>
+      </div>
     </header>
 
     <main class="orders-container">
+      <div class="orders-heading">
+        <h1>Đơn hàng của tôi</h1>
+        <p>Theo dõi tiến trình xử lý và quản lý các đơn hàng đã đặt.</p>
+      </div>
 
-        <div class="orders-heading">
-            <div>
-                <h1>Đơn hàng của tôi</h1>
-                <p>Theo dõi và quản lý các đơn hàng đã đặt.</p>
-            </div>
+      <section class="orders-summary">
+        <div class="summary-card">
+          <span>Tổng đơn hàng</span>
+          <strong id="totalOrders">0</strong>
         </div>
 
-        <section class="orders-summary">
-            <div class="summary-card">
-                <span>Tổng đơn hàng</span>
-                <strong id="totalOrders">0</strong>
-            </div>
+        <div class="summary-card">
+          <span>Chờ xác nhận</span>
+          <strong id="pendingOrders">0</strong>
+        </div>
 
-            <div class="summary-card">
-                <span>Chờ xác nhận</span>
-                <strong id="pendingOrders">0</strong>
-            </div>
+        <div class="summary-card">
+          <span>Đang giao</span>
+          <strong id="shippingOrders">0</strong>
+        </div>
 
-            <div class="summary-card">
-                <span>Đang giao</span>
-                <strong id="shippingOrders">0</strong>
-            </div>
+        <div class="summary-card">
+          <span>Đã giao</span>
+          <strong id="deliveredOrders">0</strong>
+        </div>
+      </section>
 
-            <div class="summary-card">
-                <span>Đã giao</span>
-                <strong id="deliveredOrders">0</strong>
-            </div>
-        </section>
+      <section class="orders-panel">
+        <div class="orders-toolbar">
+          <h2>Lịch sử mua hàng</h2>
 
-        <section class="orders-panel">
+          <select id="statusFilter">
+            <option value="ALL">Tất cả trạng thái</option>
+            <option value="PENDING">Chờ xác nhận</option>
+            <option value="CONFIRMED">Đã xác nhận</option>
+            <option value="PROCESSING">Đang xử lý</option>
+            <option value="SHIPPED">Đang giao</option>
+            <option value="DELIVERED">Đã giao</option>
+            <option value="CANCELLED">Đã hủy</option>
+          </select>
+        </div>
 
-            <div class="orders-toolbar">
-                <h2>Lịch sử mua hàng</h2>
+        <div id="ordersMessage" class="orders-message">
+          Đang tải đơn hàng...
+        </div>
 
-                <select id="statusFilter">
-                    <option value="ALL">Tất cả trạng thái</option>
-                    <option value="PENDING">Chờ xác nhận</option>
-                    <option value="CONFIRMED">Đã xác nhận</option>
-                    <option value="PROCESSING">Đang xử lý</option>
-                    <option value="SHIPPED">Đang giao</option>
-                    <option value="DELIVERED">Đã giao</option>
-                    <option value="CANCELLED">Đã hủy</option>
-                </select>
-            </div>
+        <div class="orders-table-wrapper" id="ordersTableWrapper" hidden>
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Mã đơn</th>
+                <th>Ngày đặt</th>
+                <th>Số sản phẩm</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
 
-            <div id="ordersMessage" class="orders-message">
-                Đang tải đơn hàng...
-            </div>
-
-            <div class="orders-table-wrapper" id="ordersTableWrapper" hidden>
-                <table class="orders-table">
-                    <thead>
-                        <tr>
-                            <th>Mã đơn</th>
-                            <th>Ngày đặt</th>
-                            <th>Số sản phẩm</th>
-                            <th>Tổng tiền</th>
-                            <th>Trạng thái</th>
-                            <th>Thao tác</th>
-                        </tr>
-                    </thead>
-                    <tbody id="ordersTableBody"></tbody>
-                </table>
-            </div>
-
-            <div class="orders-pagination" id="ordersPagination" hidden>
-                <button type="button" id="previousPage">Trước</button>
-                <span id="pageInfo"></span>
-                <button type="button" id="nextPage">Sau</button>
-            </div>
-
-        </section>
+        <div class="orders-pagination" id="ordersPagination" hidden>
+          <button type="button" id="previousPage">Trước</button>
+          <span id="pageInfo"></span>
+          <button type="button" id="nextPage">Sau</button>
+        </div>
+      </section>
     </main>
 
     <!-- Popup chi tiết đơn hàng -->
     <div class="order-modal" id="orderModal" hidden>
-        <div class="order-modal-content">
+      <div class="order-modal-content">
+        <div class="order-modal-header">
+          <div>
+            <h2>Chi tiết đơn hàng</h2>
+            <p id="detailOrderId"></p>
+          </div>
 
-            <div class="order-modal-header">
-                <div>
-                    <h2>Chi tiết đơn hàng</h2>
-                    <p id="detailOrderId"></p>
-                </div>
-
-                <button type="button" id="closeOrderModal"
-                        class="order-close-btn">&times;</button>
-            </div>
-
-            <div id="orderDetailContent"></div>
-
+          <button type="button" id="closeOrderModal" class="order-close-btn" aria-label="Đóng">
+            &times;
+          </button>
         </div>
+
+        <div id="orderDetailContent"></div>
+      </div>
     </div>
 
     <script th:src="@{/js/session.js}"></script>
     <script th:src="@{/js/header.js}"></script>
     <script th:src="@{/js/my-orders.js}"></script>
-
-</body>
+  </body>
 </html>
