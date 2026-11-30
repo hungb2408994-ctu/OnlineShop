@@ -1,77 +1,85 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Giỏ hàng | Online Shop</title>
 
-    <link rel="stylesheet" th:href="@{/css/user/cart.css}">
-</head>
-<body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/meta-tokens.css}" />
+    <link rel="stylesheet" th:href="@{/css/user/cart.css}" />
+  </head>
+  <body>
+    <header class="cart-header">
+      <a href="/" class="meta-brand">
+        <span class="meta-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <path d="M11.5 18C6.8 18 3.5 14.8 3.5 10.5C3.5 6.8 6.4 4 10.2 4C14.7 4 17.8 9.2 20 12C22.2 14.8 25.3 20 29.8 20C33.6 20 36.5 17.2 36.5 13.5C36.5 9.2 33.2 6 28.5 6C24.4 6 21.8 9.2 20 12C18.2 14.8 15.6 18 11.5 18Z" />
+          </svg>
+        </span>
+        <span>ONLINE SHOP</span>
+      </a>
+      <a href="/products" class="continue-shopping">← Tiếp tục mua sắm</a>
+    </header>
 
-<header class="cart-header">
-    <a href="/" class="logo">✣ ONLINE SHOP</a>
-    <a href="/products" class="continue-shopping">← Tiếp tục mua sắm</a>
-</header>
-
-<main class="cart-container">
-
-    <div class="page-heading">
+    <main class="cart-container">
+      <div class="page-heading">
         <h1>Giỏ hàng của bạn</h1>
-        <p>Kiểm tra sản phẩm trước khi thanh toán.</p>
-    </div>
+        <p>Kiểm tra sản phẩm và số lượng trước khi tiến hành đặt hàng.</p>
+      </div>
 
-    <div id="cartMessage" class="cart-message"></div>
+      <div id="cartMessage" class="cart-message"></div>
 
-    <section id="cartContent" class="cart-layout" hidden>
-
+      <section id="cartContent" class="cart-layout" hidden>
         <div class="cart-products">
-            <div class="cart-table-heading">
-                <span>Sản phẩm</span>
-                <span>Đơn giá</span>
-                <span>Số lượng</span>
-                <span>Thành tiền</span>
-                <span></span>
-            </div>
+          <div class="cart-table-heading">
+            <span>Sản phẩm</span>
+            <span>Đơn giá</span>
+            <span>Số lượng</span>
+            <span>Thành tiền</span>
+            <span></span>
+          </div>
 
-            <div id="cartItems"></div>
+          <div id="cartItems"></div>
         </div>
 
         <aside class="cart-summary">
-            <h2>Tổng đơn hàng</h2>
+          <h2>Tổng đơn hàng</h2>
 
-            <div class="summary-row">
-                <span>Số lượng sản phẩm</span>
-                <strong id="totalQuantity">0</strong>
-            </div>
+          <div class="summary-row">
+            <span>Số lượng sản phẩm</span>
+            <strong id="totalQuantity">0</strong>
+          </div>
 
-            <div class="summary-row total-row">
-                <span>Tổng tiền</span>
-                <strong id="totalAmount">0 ₫</strong>
-            </div>
+          <div class="summary-row total-row">
+            <span>Tổng tiền</span>
+            <strong id="totalAmount">0 ₫</strong>
+          </div>
 
-            <button id="checkoutButton" class="checkout-button">
-                Tiến hành thanh toán
-            </button>
+          <button id="checkoutButton" class="checkout-button" type="button">
+            Tiến hành thanh toán
+          </button>
 
-            <a href="/products" class="back-products">
-                Tiếp tục mua sắm
-            </a>
+          <a href="/products" class="back-products">
+            Tiếp tục mua sắm
+          </a>
         </aside>
+      </section>
 
-    </section>
-
-    <section id="emptyCart" class="empty-cart" hidden>
-        <div class="empty-icon">🛒</div>
+      <section id="emptyCart" class="empty-cart" hidden>
+        <div class="empty-icon" aria-hidden="true">🛒</div>
         <h2>Giỏ hàng đang trống</h2>
-        <p>Hãy khám phá và chọn sản phẩm bạn yêu thích nhé!</p>
+        <p>Hãy khám phá và chọn thiết bị công nghệ bạn yêu thích.</p>
         <a href="/products" class="shop-button">Khám phá sản phẩm</a>
-    </section>
+      </section>
+    </main>
 
-</main>
-
-<script th:src="@{/js/session.js}"></script>
-<script th:src="@{/js/cart.js}"></script>
-</body>
+    <script th:src="@{/js/session.js}"></script>
+    <script th:src="@{/js/cart.js}"></script>
+  </body>
 </html>

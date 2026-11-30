@@ -5,14 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin - Quản lý danh mục</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/meta-tokens.css}" />
     <link rel="stylesheet" th:href="@{/css/admin.css}" />
   </head>
 
   <body>
     <div class="admin-container">
       <aside class="sidebar">
-        <h2>Online Shop</h2>
-        <a href="/" class="back-home-btn"> ← Về trang chủ </a>
+        <h2>ONLINE SHOP</h2>
+        <a href="/" class="back-home-btn">← Về trang chủ</a>
         <nav>
           <a href="/admin/products">Quản lý sản phẩm</a>
           <a href="/admin/categories" class="active">Quản lý danh mục</a>
@@ -34,16 +41,12 @@
                 title="Thông báo"
               >
                 🔔
-
-                <span id="notificationBadge" class="notification-badge" hidden>
-                  0
-                </span>
+                <span id="notificationBadge" class="notification-badge" hidden>0</span>
               </button>
 
               <div id="notificationPanel" class="notification-panel" hidden>
                 <div class="notification-header">
                   <h3>Thông báo</h3>
-
                   <button type="button" id="markAllReadBtn">
                     Đánh dấu tất cả đã đọc
                   </button>
@@ -65,7 +68,7 @@
               placeholder="Tìm kiếm danh mục..."
             />
 
-            <button id="addCategoryBtn">+ Thêm danh mục</button>
+            <button id="addCategoryBtn" type="button">+ Thêm danh mục</button>
           </div>
 
           <div class="table-container">
@@ -89,14 +92,12 @@
         <div class="modal-content">
           <div class="modal-header">
             <h2 id="categoryModalTitle">Thêm danh mục</h2>
-
-            <button type="button" id="closeCategoryModalBtn">&times;</button>
+            <button type="button" id="closeCategoryModalBtn" aria-label="Đóng">&times;</button>
           </div>
 
           <form id="categoryForm">
             <div class="form-group">
               <label for="categoryName">Tên danh mục</label>
-
               <input
                 type="text"
                 id="categoryName"
@@ -107,7 +108,6 @@
 
             <div class="modal-actions">
               <button type="button" id="cancelCategoryBtn">Hủy</button>
-
               <button type="submit" id="saveCategoryBtn">Lưu danh mục</button>
             </div>
           </form>
@@ -116,8 +116,6 @@
     </div>
 
     <script th:src="@{/js/category.js}"></script>
-
     <script th:src="@{/js/admin-notification.js}"></script>
   </body>
 </html>
-```

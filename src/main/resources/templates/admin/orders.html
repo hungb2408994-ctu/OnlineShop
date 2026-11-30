@@ -5,14 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin - Quản lý đơn hàng</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/meta-tokens.css}" />
     <link rel="stylesheet" th:href="@{/css/admin.css}" />
   </head>
 
   <body>
     <div class="admin-container">
       <aside class="sidebar">
-        <h2>Online Shop</h2>
-        <a href="/" class="back-home-btn"> ← Về trang chủ </a>
+        <h2>ONLINE SHOP</h2>
+        <a href="/" class="back-home-btn">← Về trang chủ</a>
         <nav>
           <a href="/admin/products">Quản lý sản phẩm</a>
           <a href="/admin/categories">Quản lý danh mục</a>
@@ -34,15 +41,12 @@
                 title="Thông báo"
               >
                 🔔
-                <span id="notificationBadge" class="notification-badge" hidden
-                  >0</span
-                >
+                <span id="notificationBadge" class="notification-badge" hidden>0</span>
               </button>
 
               <div id="notificationPanel" class="notification-panel" hidden>
                 <div class="notification-header">
                   <h3>Thông báo</h3>
-
                   <button type="button" id="markAllReadBtn">
                     Đánh dấu tất cả đã đọc
                   </button>
@@ -57,7 +61,6 @@
         </header>
 
         <section class="content">
-          <!-- Thống kê -->
           <div class="order-statistics">
             <div class="stat-card">
               <span>Tổng đơn hàng</span>
@@ -85,7 +88,6 @@
             </div>
           </div>
 
-          <!-- Tìm kiếm và lọc -->
           <div class="toolbar order-toolbar">
             <input
               type="text"
@@ -105,7 +107,6 @@
             <button type="button" id="resetOrderBtn">Làm mới</button>
           </div>
 
-          <!-- Bảng đơn hàng -->
           <div class="table-container">
             <table>
               <thead>
@@ -123,7 +124,7 @@
 
               <tbody id="orderTableBody">
                 <tr>
-                  <td colspan="7">Đang tải dữ liệu...</td>
+                  <td colspan="8">Đang tải dữ liệu...</td>
                 </tr>
               </tbody>
             </table>
@@ -136,12 +137,10 @@
         <div class="modal-content order-modal-content">
           <div class="modal-header">
             <h2>Chi tiết đơn hàng</h2>
-            <button type="button" id="closeOrderDetailBtn">&times;</button>
+            <button type="button" id="closeOrderDetailBtn" aria-label="Đóng">&times;</button>
           </div>
 
-          <div id="orderDetailContent">
-            <!-- JavaScript hiển thị chi tiết -->
-          </div>
+          <div id="orderDetailContent"></div>
         </div>
       </div>
 
@@ -150,7 +149,7 @@
         <div class="modal-content">
           <div class="modal-header">
             <h2>Cập nhật trạng thái</h2>
-            <button type="button" id="closeStatusModalBtn">&times;</button>
+            <button type="button" id="closeStatusModalBtn" aria-label="Đóng">&times;</button>
           </div>
 
           <form id="orderStatusForm">
@@ -158,7 +157,6 @@
 
             <div class="form-group">
               <label for="newOrderStatus">Trạng thái mới</label>
-
               <select id="newOrderStatus" required>
                 <option value="PENDING">Chờ xác nhận</option>
                 <option value="CONFIRMED">Đã xác nhận</option>
@@ -170,7 +168,6 @@
 
             <div class="modal-actions">
               <button type="button" id="cancelStatusBtn">Đóng</button>
-
               <button type="submit">Lưu trạng thái</button>
             </div>
           </form>

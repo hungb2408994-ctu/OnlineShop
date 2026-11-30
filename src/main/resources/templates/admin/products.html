@@ -5,14 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin - Quản lý sản phẩm</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/meta-tokens.css}" />
     <link rel="stylesheet" th:href="@{/css/admin.css}" />
   </head>
 
   <body>
     <div class="admin-container">
       <aside class="sidebar">
-        <h2>Online Shop</h2>
-        <a href="/" class="back-home-btn"> ← Về trang chủ </a>
+        <h2>ONLINE SHOP</h2>
+        <a href="/" class="back-home-btn">← Về trang chủ</a>
         <nav>
           <a href="/admin/products" class="active">Quản lý sản phẩm</a>
           <a href="/admin/categories">Quản lý danh mục</a>
@@ -34,9 +41,7 @@
                 title="Thông báo"
               >
                 🔔
-                <span id="notificationBadge" class="notification-badge" hidden
-                  >0</span
-                >
+                <span id="notificationBadge" class="notification-badge" hidden>0</span>
               </button>
 
               <div id="notificationPanel" class="notification-panel" hidden>
@@ -63,16 +68,14 @@
               placeholder="Tìm kiếm sản phẩm..."
             />
 
-            <button id="addProductBtn">+ Thêm sản phẩm</button>
+            <button id="addProductBtn" type="button">+ Thêm sản phẩm</button>
           </div>
 
           <div class="filter">
             <input type="number" id="minPrice" placeholder="Giá thấp nhất" />
-
             <input type="number" id="maxPrice" placeholder="Giá cao nhất" />
-
-            <button id="filterBtn">Lọc</button>
-            <button id="resetBtn">Làm mới</button>
+            <button id="filterBtn" type="button">Lọc</button>
+            <button id="resetBtn" type="button">Làm mới</button>
           </div>
 
           <div class="table-container">
@@ -88,9 +91,7 @@
                 </tr>
               </thead>
 
-              <tbody id="productTableBody">
-                <!-- JavaScript sẽ hiển thị dữ liệu tại đây -->
-              </tbody>
+              <tbody id="productTableBody"></tbody>
             </table>
           </div>
         </section>
@@ -101,7 +102,7 @@
         <div class="modal-content">
           <div class="modal-header">
             <h2 id="modalTitle">Thêm sản phẩm</h2>
-            <button type="button" id="closeModalBtn">&times;</button>
+            <button type="button" id="closeModalBtn" aria-label="Đóng">&times;</button>
           </div>
 
           <form id="productForm">
@@ -151,7 +152,6 @@
 
             <div class="modal-actions">
               <button type="button" id="cancelModalBtn">Hủy</button>
-
               <button type="submit" id="saveProductBtn">Lưu sản phẩm</button>
             </div>
           </form>

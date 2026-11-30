@@ -1,0 +1,469 @@
+/* ==========================================================================
+   PRODUCT DETAIL PAGE (PDP) — META DESIGN SYSTEM
+   Uses Cobalt Primary (#0064e0) for buy-now flow + Sticky Purchase Rail
+   ========================================================================== */
+
+.pdp-main {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-section-lg);
+}
+
+.pdp-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xl);
+  font-size: 14px;
+  line-height: 1.43;
+  letter-spacing: -0.14px;
+}
+
+.pdp-breadcrumb a {
+  color: var(--color-steel);
+}
+
+.pdp-breadcrumb span[aria-hidden="true"] {
+  color: var(--color-stone);
+}
+
+.pdp-breadcrumb-current {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+/* 58% Gallery / 42% Sticky Purchase Rail */
+.product-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(320px, 420px);
+  gap: var(--space-xxxl);
+  align-items: start;
+}
+
+/* Gallery Stage (product-gallery-pdp) */
+.product-gallery-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.product-image {
+  background-color: var(--color-surface-soft);
+  border-radius: var(--radius-xxxl);
+  padding: var(--space-xxxl);
+  aspect-ratio: 4 / 3;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  max-height: 520px;
+  object-fit: contain;
+}
+
+/* Editorial Description & Warranty Card below Gallery */
+.pdp-overview-card {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline-soft);
+  border-radius: var(--radius-xxl);
+  padding: var(--space-xxl);
+}
+
+.pdp-overview-kicker {
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.21;
+  color: var(--color-steel);
+  margin-bottom: var(--space-xs);
+}
+
+.pdp-overview-card h2 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-ink-deep);
+  margin-bottom: var(--space-base);
+}
+
+.description {
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.16px;
+}
+
+.warranty-card {
+  background-color: var(--color-surface-soft);
+  border-radius: var(--radius-xxl);
+  padding: var(--space-xxl);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+}
+
+.warranty-item h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.44;
+  color: var(--color-ink-deep);
+  margin-bottom: var(--space-xxs);
+}
+
+.warranty-item p {
+  font-size: 14px;
+  line-height: 1.43;
+  letter-spacing: -0.14px;
+  color: var(--color-steel);
+}
+
+/* Sticky Purchase Rail (card-checkout-summary) */
+.product-info {
+  position: sticky;
+  top: 84px;
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline-soft);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sticky);
+}
+
+.product-rail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.product-label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.33;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-success);
+  color: var(--color-canvas);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.33;
+}
+
+.product-info h1 {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.28;
+  color: var(--color-ink-deep);
+  margin-bottom: var(--space-base);
+}
+
+.price {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.21;
+  color: var(--color-ink-deep);
+  margin-bottom: var(--space-xl);
+}
+
+/* Variant Selector (radio-option + radio-option-selected) */
+.variant-section {
+  margin-bottom: var(--space-xl);
+  padding-top: var(--space-base);
+  border-top: 1px solid var(--color-hairline-soft);
+}
+
+.variant-title {
+  display: block;
+  margin-bottom: var(--space-md);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.variant-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.variant-option {
+  padding: 14px var(--space-base);
+  border: 1px solid rgba(10, 19, 23, 0.12);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.14px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.variant-option.active {
+  border: 2px solid var(--color-radio-selected);
+  color: var(--color-ink-deep);
+  background-color: var(--color-primary-tint);
+}
+
+.variant-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* Cart Section & Quantity Stepper */
+.cart-section {
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-hairline-soft);
+}
+
+.quantity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-base);
+}
+
+.quantity-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.quantity-control {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background-color: var(--color-canvas);
+}
+
+.quantity-control button {
+  width: 44px;
+  height: 100%;
+  border: none;
+  background-color: var(--color-surface-soft);
+  color: var(--color-ink-deep);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quantity-control button:active:not(:disabled) {
+  background-color: var(--color-hairline-soft);
+}
+
+.quantity-control button:disabled {
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.quantity-control input {
+  width: 52px;
+  height: 100%;
+  border: none;
+  outline: none;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-ink-deep);
+  background-color: var(--color-canvas);
+}
+
+.quantity-hint {
+  margin-top: var(--space-sm);
+  color: var(--color-steel);
+  font-size: 12px;
+}
+
+.cart-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+}
+
+.add-cart-button,
+.view-cart-button {
+  width: 100%;
+  min-height: 48px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.add-cart-button {
+  border: none;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 14px 30px;
+}
+
+.add-cart-button:active:not(:disabled) {
+  background-color: var(--color-primary-deep);
+}
+
+.add-cart-button:disabled {
+  background-color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.view-cart-button {
+  border: 2px solid var(--color-ink-deep);
+  background-color: transparent;
+  color: var(--color-ink-deep);
+  padding: 12px 28px;
+}
+
+.view-cart-button:active {
+  background-color: var(--color-surface-soft);
+}
+
+.cart-message {
+  display: none;
+  margin-top: var(--space-base);
+  padding: var(--space-md) var(--space-base);
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  line-height: 1.43;
+}
+
+.cart-message.success {
+  display: block;
+  color: var(--color-success);
+  background-color: rgba(49, 162, 76, 0.1);
+  border: 1px solid rgba(49, 162, 76, 0.3);
+}
+
+.cart-message.error {
+  display: block;
+  color: var(--color-critical-strong);
+  background-color: rgba(240, 40, 74, 0.08);
+  border: 1px solid rgba(240, 40, 74, 0.3);
+}
+
+/* ==========================================================================
+   FAQ ACCORDION & REASSURANCE BELOW HERO
+   ========================================================================== */
+
+.pdp-lower-section {
+  margin-top: var(--space-section);
+  display: grid;
+  gap: var(--space-xxl);
+}
+
+.pdp-lower-section h2 {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.28;
+  color: var(--color-ink-deep);
+  margin-bottom: var(--space-xl);
+}
+
+.faq-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-base);
+}
+
+.faq-accordion-item {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline-soft);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+}
+
+.faq-accordion-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-base);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.44;
+  color: var(--color-ink-deep);
+  cursor: pointer;
+}
+
+.faq-accordion-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-chevron {
+  color: var(--color-steel);
+  font-size: 20px;
+  transition: transform var(--transition-accordion);
+}
+
+.faq-accordion-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-accordion-item p {
+  padding-top: var(--space-base);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-charcoal);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .product-detail {
+    grid-template-columns: 1fr;
+    gap: var(--space-xxl);
+  }
+
+  .product-info {
+    position: static;
+  }
+
+  .product-image {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 767px) {
+  .product-info h1,
+  .pdp-lower-section h2 {
+    font-size: 28px;
+  }
+
+  .warranty-card {
+    grid-template-columns: 1fr;
+    padding: var(--space-xl);
+  }
+
+  .variant-options {
+    grid-template-columns: 1fr;
+  }
+
+  .pdp-overview-card {
+    padding: var(--space-xl);
+  }
+}

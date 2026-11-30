@@ -4,13 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin - Quản lý người dùng</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/meta-tokens.css}" />
     <link rel="stylesheet" th:href="@{/css/admin.css}" />
   </head>
   <body>
     <div class="admin-container">
       <aside class="sidebar">
-        <h2>Online Shop</h2>
-        <a href="/" class="back-home-btn"> ← Về trang chủ </a>
+        <h2>ONLINE SHOP</h2>
+        <a href="/" class="back-home-btn">← Về trang chủ</a>
         <nav>
           <a href="/admin/products">Quản lý sản phẩm</a>
           <a href="/admin/categories">Quản lý danh mục</a>
@@ -32,15 +40,12 @@
                 title="Thông báo"
               >
                 🔔
-                <span id="notificationBadge" class="notification-badge" hidden
-                  >0</span
-                >
+                <span id="notificationBadge" class="notification-badge" hidden>0</span>
               </button>
 
               <div id="notificationPanel" class="notification-panel" hidden>
                 <div class="notification-header">
                   <h3>Thông báo</h3>
-
                   <button type="button" id="markAllReadBtn">
                     Đánh dấu tất cả đã đọc
                   </button>
@@ -55,7 +60,6 @@
         </header>
 
         <section class="content">
-          <!-- Thống kê -->
           <div class="user-statistics">
             <div class="user-stat-card">
               <span>Tổng người dùng</span>
@@ -78,7 +82,6 @@
             </div>
           </div>
 
-          <!-- Tìm kiếm -->
           <div class="toolbar user-toolbar">
             <input
               type="text"
@@ -86,13 +89,14 @@
               placeholder="Tìm kiếm theo họ tên hoặc email..."
             />
 
-            <button id="searchUserBtn">Tìm kiếm</button>
-            <button id="resetUserBtn" class="reset-user-btn">Làm mới</button>
+            <button id="searchUserBtn" type="button">Tìm kiếm</button>
+            <button id="resetUserBtn" type="button" class="reset-user-btn">
+              Làm mới
+            </button>
           </div>
 
           <p id="userMessage" class="user-message"></p>
 
-          <!-- Bảng người dùng -->
           <div class="table-container">
             <table>
               <thead>
@@ -123,7 +127,7 @@
       <div class="modal-content user-modal-content">
         <div class="modal-header">
           <h3>Chi tiết người dùng</h3>
-          <button type="button" id="closeUserDetailBtn">×</button>
+          <button type="button" id="closeUserDetailBtn" aria-label="Đóng">×</button>
         </div>
 
         <div id="userDetailContent" class="user-detail-content"></div>

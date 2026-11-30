@@ -1,443 +1,292 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title th:text="${productModel != null ? productModel.name : product.name} + ' | Online Shop'">
-        Chi tiết sản phẩm
+      Chi tiết sản phẩm
     </title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/meta-tokens.css}" />
+    <link rel="stylesheet" th:href="@{/css/user/product-detail.css}" />
+    <link rel="stylesheet" th:href="@{/css/user/profile.css}" />
+  </head>
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f8ff;
-            color: #172554;
-        }
+  <body>
+    <!-- PROMO BANNER -->
+    <div class="promo-banner">
+      <div class="container promo-banner-inner">
+        <span class="badge-promo-yellow">Ưu đãi</span>
+        <span>Giao hàng miễn phí 2 ngày &amp; đổi trả miễn phí 30 ngày cho mọi đơn hàng.</span>
+        <a href="/products" class="promo-banner-link">Xem tất cả sản phẩm →</a>
+      </div>
+    </div>
 
-        .container {
-            max-width: 1150px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="container meta-navbar">
+        <a href="/" class="meta-brand">
+          <span class="meta-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <path d="M11.5 18C6.8 18 3.5 14.8 3.5 10.5C3.5 6.8 6.4 4 10.2 4C14.7 4 17.8 9.2 20 12C22.2 14.8 25.3 20 29.8 20C33.6 20 36.5 17.2 36.5 13.5C36.5 9.2 33.2 6 28.5 6C24.4 6 21.8 9.2 20 12C18.2 14.8 15.6 18 11.5 18Z" />
+            </svg>
+          </span>
+          <span>ONLINE SHOP</span>
+        </a>
 
-        .back-link {
-            display: inline-block;
-            margin-bottom: 25px;
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: 600;
-        }
+        <nav class="meta-nav-pills" aria-label="Điều hướng chính">
+          <a href="/" class="btn-pill-tab">Trang chủ</a>
+          <a href="/products" class="btn-pill-tab active">Sản phẩm</a>
+          <a href="/my-orders" class="btn-pill-tab">Đơn hàng</a>
+        </nav>
 
-        .back-link:hover {
-            text-decoration: underline;
-        }
+        <div class="meta-nav-actions">
+          <div class="header-account" id="headerAccount">
+            <a href="/login" class="account-link">
+              <span class="account-icon">♙</span>
+              <span>Đăng nhập</span>
+            </a>
+          </div>
 
-        .product-detail {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 45px;
-            background: white;
-            padding: 35px;
-            border-radius: 18px;
-            border: 1px solid #dbeafe;
-            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.06);
-        }
+          <a
+            href="/notifications"
+            class="notification-link header-notification"
+            aria-label="Thông báo"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg>
+          </a>
 
-        .product-image {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 380px;
-            background: #f8fafc;
-            border-radius: 14px;
-            padding: 20px;
-        }
-
-        .product-image img {
-            max-width: 100%;
-            max-height: 380px;
-            object-fit: contain;
-        }
-
-        .product-info {
-            padding: 20px 0;
-        }
-
-        .product-label {
-            color: #2563eb;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .product-info h1 {
-            margin: 15px 0;
-            font-size: 30px;
-            line-height: 1.4;
-        }
-
-        .price {
-            margin: 25px 0;
-            color: #2563eb;
-            font-size: 27px;
-            font-weight: 700;
-        }
-
-        .description {
-            color: #64748b;
-            font-size: 15px;
-            line-height: 1.8;
-            margin-bottom: 25px;
-        }
-
-        .stock {
-            display: inline-block;
-            padding: 10px 15px;
-            background: #eff6ff;
-            color: #1d4ed8;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .variant-section {
-            margin-top: 25px;
-        }
-
-        .variant-title {
-            display: block;
-            margin-bottom: 12px;
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .variant-options {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .variant-option {
-            min-width: 90px;
-            padding: 12px 18px;
-            border: 1px solid #cbd5e1;
-            border-radius: 9px;
-            background: white;
-            color: #334155;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .variant-option:hover {
-            border-color: #2563eb;
-            background: #eff6ff;
-        }
-
-        .variant-option.active {
-            border: 2px solid #2563eb;
-            background: #eff6ff;
-            color: #1d4ed8;
-        }
-
-        .variant-option:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-            text-decoration: line-through;
-        }
-
-        .cart-section {
-            margin-top: 28px;
-            padding-top: 25px;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .quantity-label {
-            display: block;
-            margin-bottom: 12px;
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .quantity-control {
-            display: flex;
-            align-items: center;
-            width: fit-content;
-            height: 44px;
-            border: 1px solid #cbd5e1;
-            border-radius: 9px;
-            overflow: hidden;
-        }
-
-        .quantity-control button {
-            width: 44px;
-            height: 100%;
-            border: none;
-            background: #f1f5f9;
-            color: #1e293b;
-            font-size: 21px;
-            cursor: pointer;
-        }
-
-        .quantity-control button:hover:not(:disabled) {
-            background: #dbeafe;
-        }
-
-        .quantity-control button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .quantity-control input {
-            width: 55px;
-            height: 100%;
-            border: none;
-            outline: none;
-            text-align: center;
-            font-size: 16px;
-            font-weight: 700;
-            color: #172554;
-        }
-
-        .quantity-hint {
-            margin-top: 9px;
-            color: #64748b;
-            font-size: 13px;
-        }
-
-        .cart-actions {
-            display: flex;
-            gap: 12px;
-            margin-top: 22px;
-            flex-wrap: wrap;
-        }
-
-        .add-cart-button,
-        .view-cart-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 48px;
-            padding: 0 22px;
-            border-radius: 9px;
-            font-size: 14px;
-            font-weight: 700;
-            text-decoration: none;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .add-cart-button {
-            border: none;
-            background: #2563eb;
-            color: white;
-        }
-
-        .add-cart-button:hover:not(:disabled) {
-            background: #1d4ed8;
-            transform: translateY(-1px);
-        }
-
-        .add-cart-button:disabled {
-            background: #94a3b8;
-            cursor: not-allowed;
-        }
-
-        .view-cart-button {
-            border: 1px solid #2563eb;
-            color: #2563eb;
-            background: white;
-        }
-
-        .view-cart-button:hover {
-            background: #eff6ff;
-        }
-
-        .cart-message {
-            display: none;
-            margin-top: 18px;
-            padding: 12px 15px;
-            border-radius: 8px;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .cart-message.success {
-            display: block;
-            color: #166534;
-            background: #dcfce7;
-        }
-
-        .cart-message.error {
-            display: block;
-            color: #b91c1c;
-            background: #fee2e2;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                margin: 20px auto;
-            }
-
-            .product-detail {
-                grid-template-columns: 1fr;
-                padding: 20px;
-                gap: 20px;
-            }
-
-            .product-image {
-                min-height: 260px;
-            }
-
-            .product-info h1 {
-                font-size: 24px;
-            }
-
-            .cart-actions {
-                flex-direction: column;
-            }
-
-            .add-cart-button,
-            .view-cart-button {
-                width: 100%;
-            }
-        }
-    </style>
-</head>
-
-<body>
-<div class="container">
-
-    <a href="/products" class="back-link">
-        ← Quay lại danh sách sản phẩm
-    </a>
-
-    <div class="product-detail"
-         id="productDetail"
-         th:attr="data-product-id=${product.id},
-                  data-stock=${product.quantity},
-                  data-price=${product.price}">
-
-        <div class="product-image">
-            <img id="productImage"
-                 th:if="${product.imageUrl != null and !product.imageUrl.isEmpty()}"
-                 th:src="${product.imageUrl}"
-                 th:alt="${product.name}">
-
-            <img id="productImageFallback"
-                 th:unless="${product.imageUrl != null and !product.imageUrl.isEmpty()}"
-                 src="https://placehold.co/500x400?text=No+Image"
-                 alt="No image">
+          <a href="/cart" class="cart-link header-cart" aria-label="Giỏ hàng">
+            <span class="cart-icon" aria-hidden="true">🛒</span>
+            <span>Giỏ hàng</span>
+          </a>
         </div>
+      </div>
+    </header>
 
-        <div class="product-info">
+    <main class="container pdp-main">
+      <!-- BREADCRUMB -->
+      <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Trang chủ</a>
+        <span aria-hidden="true">›</span>
+        <a href="/products">Sản phẩm</a>
+        <span aria-hidden="true">›</span>
+        <span
+          class="pdp-breadcrumb-current"
+          th:text="${productModel != null ? productModel.name : product.name}"
+        >
+          Tên sản phẩm
+        </span>
+      </nav>
 
-            <span class="product-label">Chi tiết sản phẩm</span>
+      <!-- PDP 58/42 SPLIT -->
+      <div
+        class="product-detail"
+        id="productDetail"
+        th:attr="data-product-id=${product.id},
+                 data-stock=${product.quantity},
+                 data-price=${product.price}"
+      >
+        <!-- LEFT GALLERY & OVERVIEW -->
+        <div class="product-gallery-stage">
+          <div class="product-image">
+            <img
+              id="productImage"
+              th:if="${product.imageUrl != null and !product.imageUrl.isEmpty()}"
+              th:src="${product.imageUrl}"
+              th:alt="${product.name}"
+            />
 
-            <h1 id="productName"
-                th:text="${productModel != null ? productModel.name : product.name}">
-                Tên sản phẩm
-            </h1>
+            <img
+              id="productImageFallback"
+              th:unless="${product.imageUrl != null and !product.imageUrl.isEmpty()}"
+              src="https://placehold.co/600x450/f1f4f7/0a1317?text=No+Image"
+              alt="No image"
+            />
+          </div>
 
-            <div class="variant-section"
-                 th:if="${productModel != null and #lists.size(variants) > 0}">
-
-                <span class="variant-title">Chọn phiên bản:</span>
-
-                <div class="variant-options">
-                    <button type="button"
-                            class="variant-option"
-                            th:each="variant : ${variants}"
-                            th:classappend="${variant.id == product.id} ? ' active' : ''"
-                            th:attr="data-product-id=${variant.id},
-                                     data-price=${variant.price},
-                                     data-stock=${variant.quantity},
-                                     data-name=${variant.name},
-                                     data-image-url=${variant.imageUrl},
-                                     data-variant-name=${variant.variantName != null ? variant.variantName : variant.name}">
-
-                        <span th:text="${variant.variantName != null ? variant.variantName : variant.name}">
-                            Phiên bản
-                        </span>
-                    </button>
-                </div>
-            </div>
-
-            <p class="price">
-                <span id="productPrice"
-                      th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}">
-                </span>
-                VND
-            </p>
-
-            <p class="description"
-               th:text="${productModel != null and productModel.description != null and !productModel.description.isEmpty()
+          <section class="pdp-overview-card">
+            <p class="pdp-overview-kicker">Thông tin thiết bị</p>
+            <h2>Tổng quan sản phẩm</h2>
+            <p
+              class="description"
+              th:text="${productModel != null and productModel.description != null and !productModel.description.isEmpty()
                     ? productModel.description
                     : (product.description != null and !product.description.isEmpty()
-                        ? product.description : 'Sản phẩm hiện chưa có mô tả.')}">
-                Mô tả sản phẩm
+                        ? product.description : 'Sản phẩm chính hãng được phân phối trực tiếp tại Online Shop.')}"
+            >
+              Mô tả sản phẩm
+            </p>
+          </section>
+
+          <section class="warranty-card">
+            <div class="warranty-item">
+              <h3>Bảo hành 12 tháng</h3>
+              <p>Hỗ trợ bảo hành chính hãng toàn quốc, minh bạch và nhanh chóng.</p>
+            </div>
+            <div class="warranty-item">
+              <h3>Đổi trả trong 30 ngày</h3>
+              <p>Hoàn tiền hoặc đổi sản phẩm mới miễn phí khi phát sinh lỗi nhà sản xuất.</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT STICKY PURCHASE RAIL -->
+        <aside class="product-info">
+          <div class="product-rail-top">
+            <span class="product-label">Sản phẩm chính hãng</span>
+            <div class="stock">
+              Còn hàng: <strong id="productStock" th:text="${product.quantity}">0</strong>
+            </div>
+          </div>
+
+          <h1
+            id="productName"
+            th:text="${productModel != null ? productModel.name : product.name}"
+          >
+            Tên sản phẩm
+          </h1>
+
+          <p class="price">
+            <span
+              id="productPrice"
+              th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}"
+            ></span>
+            ₫
+          </p>
+
+          <div
+            class="variant-section"
+            th:if="${productModel != null and #lists.size(variants) > 0}"
+          >
+            <span class="variant-title">Chọn phiên bản</span>
+
+            <div class="variant-options">
+              <button
+                type="button"
+                class="variant-option"
+                th:each="variant : ${variants}"
+                th:classappend="${variant.id == product.id} ? ' active' : ''"
+                th:attr="data-product-id=${variant.id},
+                         data-price=${variant.price},
+                         data-stock=${variant.quantity},
+                         data-name=${variant.name},
+                         data-image-url=${variant.imageUrl},
+                         data-variant-name=${variant.variantName != null ? variant.variantName : variant.name}"
+              >
+                <span th:text="${variant.variantName != null ? variant.variantName : variant.name}">
+                  Phiên bản
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cart-section">
+            <div class="quantity-row">
+              <label class="quantity-label" for="quantityInput">Số lượng</label>
+
+              <div class="quantity-control">
+                <button type="button" id="decreaseButton" aria-label="Giảm số lượng">−</button>
+                <input
+                  type="number"
+                  id="quantityInput"
+                  value="1"
+                  min="1"
+                  th:attr="max=${product.quantity}"
+                  readonly
+                />
+                <button type="button" id="increaseButton" aria-label="Tăng số lượng">+</button>
+              </div>
+            </div>
+
+            <p class="quantity-hint">
+              Có thể chọn tối đa
+              <strong id="maxStock" th:text="${product.quantity}">0</strong>
+              sản phẩm.
             </p>
 
-            <div class="stock">
-                Còn hàng:
-                <strong id="productStock" th:text="${product.quantity}">0</strong>
+            <div class="cart-actions">
+              <button
+                type="button"
+                class="add-cart-button"
+                id="addToCartButton"
+                th:disabled="${product.quantity == null or product.quantity <= 0}"
+              >
+                Thêm vào giỏ hàng
+              </button>
+
+              <a href="/cart" class="view-cart-button">
+                Xem giỏ hàng
+              </a>
             </div>
 
-            <div class="cart-section">
+            <div id="cartMessage" class="cart-message"></div>
+          </div>
+        </aside>
+      </div>
 
-                <label class="quantity-label" for="quantityInput">
-                    Số lượng
-                </label>
+      <!-- FAQ ACCORDION -->
+      <section class="pdp-lower-section">
+        <div>
+          <h2>Câu hỏi thường gặp</h2>
 
-                <div class="quantity-control">
-                    <button type="button" id="decreaseButton">−</button>
+          <div class="faq-accordion">
+            <details class="faq-accordion-item">
+              <summary>
+                <span>Thời gian giao hàng dự kiến là bao lâu?</span>
+                <span class="faq-chevron" aria-hidden="true">⌄</span>
+              </summary>
+              <p>
+                Đơn hàng được xác nhận và giao trong vòng 2 ngày làm việc tại các thành phố lớn và 3–4 ngày cho các khu vực khác.
+              </p>
+            </details>
 
-                    <input type="number"
-                           id="quantityInput"
-                           value="1"
-                           min="1"
-                           th:attr="max=${product.quantity}"
-                           readonly>
-
-                    <button type="button" id="increaseButton">+</button>
-                </div>
-
-                <p class="quantity-hint">
-                    Bạn có thể chọn tối đa
-                    <strong id="maxStock" th:text="${product.quantity}">0</strong>
-                    sản phẩm.
-                </p>
-
-                <div class="cart-actions">
-                    <button type="button"
-                            class="add-cart-button"
-                            id="addToCartButton"
-                            th:disabled="${product.quantity == null or product.quantity <= 0}">
-                        🛒 Thêm vào giỏ hàng
-                    </button>
-
-                    <a href="/cart" class="view-cart-button">
-                        Xem giỏ hàng
-                    </a>
-                </div>
-
-                <div id="cartMessage" class="cart-message"></div>
-
-            </div>
+            <details class="faq-accordion-item">
+              <summary>
+                <span>Chính sách đổi trả và bảo hành được áp dụng như thế nào?</span>
+                <span class="faq-chevron" aria-hidden="true">⌄</span>
+              </summary>
+              <p>
+                Tất cả thiết bị tại Online Shop được bảo hành chính hãng 12 tháng và hỗ trợ đổi trả miễn phí trong 30 ngày đầu tiên.
+              </p>
+            </details>
+          </div>
         </div>
-    </div>
-</div>
+      </section>
+    </main>
 
-<script src="/js/session.js"></script>
-<script src="/js/product-detail.js"></script>
-</body>
+    <!-- FOOTER -->
+    <footer class="footer-region">
+      <div class="container">
+        <div class="footer-bottom" style="padding-top: 0;">
+          <p>© 2026 Online Shop. All rights reserved.</p>
+          <div class="footer-legal">
+            <span>Tiếng Việt (VN)</span>
+            <a href="/products">Sản phẩm</a>
+            <a href="/cart">Giỏ hàng</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script th:src="@{/js/session.js}"></script>
+    <script th:src="@{/js/header.js}"></script>
+    <script th:src="@{/js/product-detail.js}"></script>
+  </body>
 </html>

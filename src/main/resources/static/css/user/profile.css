@@ -1,245 +1,261 @@
-/* ==============================
-   ACCOUNT MENU
-============================== */
+/* ==========================================================================
+   ACCOUNT MENU & PROFILE MODAL (Meta Design System)
+   ========================================================================== */
 
 .account-menu-wrapper {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .account-menu-trigger {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 10px;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    background: transparent;
-    color: #334155;
-    font-family: inherit;
-    font-size: 13px;
-    cursor: pointer;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs, 8px);
+  padding: 6px 14px;
+  border: 1px solid var(--color-hairline, #ced0d4);
+  border-radius: var(--radius-full, 100px);
+  background-color: var(--color-canvas, #ffffff);
+  color: var(--color-ink, #1c1e21);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.43;
+  letter-spacing: -0.14px;
+  cursor: pointer;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out;
 }
 
-.account-menu-trigger:hover,
 .account-menu-trigger[aria-expanded="true"] {
-    background: #eff6ff;
-    border-color: #dbeafe;
+  background-color: var(--color-ink-deep, #0a1317);
+  border-color: var(--color-ink-deep, #0a1317);
+  color: var(--color-canvas, #ffffff);
+}
+
+.account-menu-trigger:active {
+  background-color: var(--color-surface-soft, #f1f4f7);
 }
 
 .account-menu-trigger .account-icon {
-    font-size: 22px;
+  font-size: 17px;
+  line-height: 1;
 }
 
 .account-menu-trigger .account-name {
-    max-width: 150px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-weight: 600;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
 }
 
 .account-dropdown {
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
-    z-index: 500;
-    width: 210px;
-    padding: 7px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.13);
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 500;
+  width: 228px;
+  padding: var(--space-xs, 8px);
+  background-color: var(--color-canvas, #ffffff);
+  border: 1px solid var(--color-hairline-soft, #dee3e9);
+  border-radius: var(--radius-xl, 16px);
+  box-shadow: var(--shadow-sticky, 0 1px 4px rgba(20, 22, 26, 0.3));
 }
 
 .account-dropdown[hidden] {
-    display: none;
+  display: none;
 }
 
 .account-dropdown button,
 .account-dropdown a {
-    display: block;
-    width: 100%;
-    padding: 11px 12px;
-    border: none;
-    border-radius: 6px;
-    background: transparent;
-    color: #334155;
-    font-family: inherit;
-    font-size: 13px;
-    text-align: left;
-    text-decoration: none;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: var(--radius-full, 100px);
+  background: transparent;
+  color: var(--color-ink, #1c1e21);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-.account-dropdown button:hover,
-.account-dropdown a:hover {
-    background: #eff6ff;
-    color: #2563eb;
+.account-dropdown button:active,
+.account-dropdown a:active {
+  background-color: var(--color-surface-soft, #f1f4f7);
 }
 
 .account-dropdown .account-logout {
-    color: #dc2626;
+  margin-top: var(--space-xxs, 4px);
+  color: var(--color-critical, #e41e3f);
+  font-weight: 700;
 }
 
-.account-dropdown .account-logout:hover {
-    background: #fef2f2;
-    color: #b91c1c;
-}
-
-/* ==============================
+/* ==========================================================================
    PROFILE MODAL
-============================== */
+   ========================================================================== */
 
 .profile-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(15, 23, 42, 0.5);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg, 20px);
+  background-color: rgba(10, 19, 23, 0.52);
 }
 
 .profile-modal[hidden] {
-    display: none;
+  display: none;
 }
 
 .profile-modal-content {
-    width: 100%;
-    max-width: 460px;
-    padding: 25px;
-    background: #ffffff;
-    border-radius: 14px;
-    box-shadow: 0 15px 45px rgba(15, 23, 42, 0.2);
+  width: 100%;
+  max-width: 480px;
+  padding: var(--space-xxl, 32px);
+  background-color: var(--color-canvas, #ffffff);
+  border: 1px solid var(--color-hairline-soft, #dee3e9);
+  border-radius: var(--radius-xxl, 24px);
+  box-shadow: var(--shadow-sticky, 0 1px 4px rgba(20, 22, 26, 0.3));
 }
 
 .profile-modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-base, 16px);
+  margin-bottom: var(--space-xl, 24px);
 }
 
 .profile-modal-header h2 {
-    color: #1e293b;
-    font-size: 21px;
+  color: var(--color-ink-deep, #0a1317);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
 }
 
 .profile-close-btn {
-    width: 32px;
-    height: 32px;
-    border: none;
-    border-radius: 6px;
-    background: #f1f5f9;
-    color: #64748b;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-.profile-close-btn:hover {
-    background: #e2e8f0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-hairline-soft, #dee3e9);
+  border-radius: var(--radius-circle, 9999px);
+  background-color: var(--color-surface-soft, #f1f4f7);
+  color: var(--color-ink, #1c1e21);
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
 .profile-form-group {
-    margin-bottom: 17px;
+  margin-bottom: var(--space-base, 16px);
 }
 
 .profile-form-group label {
-    display: block;
-    margin-bottom: 7px;
-    color: #334155;
-    font-size: 13px;
-    font-weight: 600;
+  display: block;
+  margin-bottom: var(--space-xs, 8px);
+  color: var(--color-ink, #1c1e21);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .profile-form-group input {
-    width: 100%;
-    min-height: 42px;
-    padding: 10px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    outline: none;
-    font-family: inherit;
-    font-size: 14px;
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--space-md, 12px);
+  border: 1px solid var(--color-hairline, #ced0d4);
+  border-radius: var(--radius-lg, 8px);
+  background-color: var(--color-canvas, #ffffff);
+  color: var(--color-ink, #1c1e21);
+  outline: none;
+  font-family: inherit;
+  font-size: 16px;
 }
 
 .profile-form-group input:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  border: 2px solid var(--color-fb-blue, #1876f2);
 }
 
 .profile-form-group input:disabled {
-    background: #f1f5f9;
-    color: #64748b;
-    cursor: not-allowed;
+  background-color: var(--color-surface-soft, #f1f4f7);
+  color: var(--color-steel, #5d6c7b);
+  cursor: not-allowed;
 }
 
 .profile-message {
-    min-height: 20px;
-    margin-bottom: 12px;
-    font-size: 13px;
-    line-height: 1.5;
+  min-height: 20px;
+  margin-bottom: var(--space-md, 12px);
+  font-size: 14px;
+  line-height: 1.43;
 }
 
 .profile-message.error {
-    color: #dc2626;
+  color: var(--color-critical-strong, #f0284a);
 }
 
 .profile-message.success {
-    color: #15803d;
+  color: var(--color-success, #31a24c);
 }
 
 .profile-modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-md, 12px);
+  margin-top: var(--space-xl, 24px);
 }
 
 .profile-modal-actions button {
-    min-height: 39px;
-    padding: 9px 16px;
-    border: none;
-    border-radius: 7px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
+  min-height: 44px;
+  padding: 12px 24px;
+  border-radius: var(--radius-full, 100px);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .profile-cancel-btn {
-    background: #f1f5f9;
-    color: #475569;
+  background-color: transparent;
+  color: var(--color-ink-deep, #0a1317);
+  border: 2px solid rgba(10, 19, 23, 0.12);
 }
 
 .profile-save-btn {
-    background: #2563eb;
-    color: #ffffff;
+  border: none;
+  background-color: var(--color-primary, #0064e0);
+  color: var(--color-on-primary, #ffffff);
 }
 
-.profile-save-btn:hover {
-    background: #1d4ed8;
+.profile-save-btn:active:not(:disabled) {
+  background-color: var(--color-primary-deep, #0457cb);
 }
 
 .profile-save-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+  background-color: var(--color-disabled-text, #bcc0c4);
+  cursor: not-allowed;
 }
 
-@media (max-width: 450px) {
-    .account-menu-trigger {
-        padding: 6px;
-    }
+@media (max-width: 767px) {
+  .account-menu-trigger {
+    padding: 6px 10px;
+  }
 
-    .account-menu-trigger .account-name {
-        max-width: 90px;
-    }
+  .account-menu-trigger .account-name {
+    max-width: 90px;
+    font-size: 13px;
+  }
 
-    .profile-modal-content {
-        padding: 20px;
-    }
+  .profile-modal-content {
+    padding: var(--space-xl, 24px);
+  }
 }

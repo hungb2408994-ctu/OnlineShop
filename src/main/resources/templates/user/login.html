@@ -1,80 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Đăng nhập - Online Shop</title>
-    <link rel="stylesheet" th:href="@{/css/user/auth.css}">
-</head>
-<body>
 
-<div class="auth-container">
-    <a href="/" class="auth-logo">ONLINE SHOP</a>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/meta-tokens.css}" />
+    <link rel="stylesheet" th:href="@{/css/user/auth.css}" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <a href="/" class="auth-logo">
+        <span class="meta-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <path d="M11.5 18C6.8 18 3.5 14.8 3.5 10.5C3.5 6.8 6.4 4 10.2 4C14.7 4 17.8 9.2 20 12C22.2 14.8 25.3 20 29.8 20C33.6 20 36.5 17.2 36.5 13.5C36.5 9.2 33.2 6 28.5 6C24.4 6 21.8 9.2 20 12C18.2 14.8 15.6 18 11.5 18Z" />
+          </svg>
+        </span>
+        <span>ONLINE SHOP</span>
+      </a>
 
-    <div class="auth-card">
+      <div class="auth-card">
         <h1>Đăng nhập</h1>
         <p class="auth-subtitle">Chào mừng bạn quay trở lại!</p>
 
         <form id="loginForm">
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Nhập email của bạn"
-                    autocomplete="email"
-                    required>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Nhập email của bạn"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Mật khẩu</label>
+
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Nhập mật khẩu"
+                autocomplete="current-password"
+                required
+              />
+
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="password"
+                aria-label="Hiển thị mật khẩu"
+                aria-pressed="false"
+              >
+                <svg
+                  class="eye-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
             </div>
+          </div>
 
-            <div class="form-group">
-                <label for="password">Mật khẩu</label>
+          <div id="authMessage" class="auth-message" role="alert"></div>
 
-                <div class="password-wrapper">
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Nhập mật khẩu"
-                        autocomplete="current-password"
-                        required>
-
-                    <button
-                        type="button"
-                        class="toggle-password"
-                        data-target="password"
-                        aria-label="Hiển thị mật khẩu"
-                        aria-pressed="false">
-
-                        <svg class="eye-icon" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
-                            <circle cx="12" cy="12" r="3"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <div id="authMessage" class="auth-message" role="alert"></div>
-
-            <button type="submit" class="auth-button">
-                Đăng nhập
-            </button>
+          <button type="submit" class="auth-button">
+            Đăng nhập
+          </button>
         </form>
 
         <p class="auth-switch">
-            Chưa có tài khoản?
-            <a th:href="@{/register}" id="registerLink">Đăng ký ngay</a>
+          Chưa có tài khoản?
+          <a th:href="@{/register}" id="registerLink">Đăng ký ngay</a>
         </p>
 
         <a href="/" class="back-home">← Quay lại trang chủ</a>
+      </div>
     </div>
-</div>
 
-<script th:src="@{/js/session.js}"></script>
-<script th:src="@{/js/auth.js}"></script>
-</body>
+    <script th:src="@{/js/session.js}"></script>
+    <script th:src="@{/js/auth.js}"></script>
+  </body>
 </html>
