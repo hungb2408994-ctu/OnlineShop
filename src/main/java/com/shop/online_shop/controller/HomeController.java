@@ -41,6 +41,8 @@ public class HomeController {
     @GetMapping("/")
     public String home(
             @RequestParam(required = false) Long categoryId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "6") int size,
             Model model) {
 
         // 1. Lấy danh sách danh mục
@@ -109,10 +111,7 @@ public class HomeController {
             }
         }
 
-        // 4. Truyền danh sách đã gom nhóm sang trang chủ
-        model.addAttribute("products", products);
-
-        // 5. Tạo danh sách sản phẩm nổi bật cho Hero
+        // 4. Tạo danh sách sản phẩm nổi bật cho Hero (từ toàn bộ danh sách sản phẩm)
         List<ProductCatalogItem> heroProducts =
                 new ArrayList<>(products);
 
@@ -126,6 +125,57 @@ public class HomeController {
         );
 
         model.addAttribute("heroProducts", heroProducts);
+
+        // 5. Phân trang cho phần Sản phẩm nổi bật
+        size = Math.max(1, Math.min(size, 60));
+
+        int totalProducts = products.size();
+        int totalPages = (int) Math.ceil((double) totalProducts / size);
+
+        if (totalPages > 0) {
+            page = Math.max(0, Math.min(page, totalPages - 1));
+        } else {
+            page = 0;
+        }
+
+        List<Integer> visiblePages = new ArrayList<>();
+
+        if (totalPages <= 5) {
+            for (int i = 0; i < totalPages; i++) {
+                visiblePages.add(i);
+            }
+        } else {
+            for (int i = 0; i < 3; i++) {
+                visiblePages.add(i);
+            }
+
+            int start = Math.max(3, page - 1);
+            int end = Math.min(totalPages - 4, page + 1);
+
+            for (int i = start; i <= end; i++) {
+                visiblePages.add(i);
+            }
+
+            for (int i = totalPages - 3; i < totalPages; i++) {
+                visiblePages.add(i);
+            }
+        }
+
+        int fromIndex = page * size;
+        int toIndex = Math.min(fromIndex + size, totalProducts);
+
+        List<ProductCatalogItem> pagedProducts = new ArrayList<>(
+                products.subList(fromIndex, toIndex)
+        );
+
+        model.addAttribute("products", pagedProducts);
+        model.addAttribute("totalProducts", totalProducts);
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", totalPages);
+        model.addAttribute("pageSize", size);
+        model.addAttribute("hasPrevious", page > 0);
+        model.addAttribute("hasNext", page < totalPages - 1);
+        model.addAttribute("visiblePages", visiblePages);
 
         // 6. Lưu danh mục đang được chọn
         model.addAttribute("selectedCategoryId", categoryId);
