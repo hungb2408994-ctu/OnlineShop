@@ -38,6 +38,11 @@ public class HomeController {
         this.productModelRepository = productModelRepository;
     }
 
+    /**
+     * Hiển thị trang chủ: nạp danh mục, gom các sản phẩm biến thể theo dòng sản phẩm
+     * (ProductModel) để tránh trùng thẻ, chọn ngẫu nhiên tối đa 3 sản phẩm cho Hero và
+     * giới hạn 6 sản phẩm nổi bật theo danh mục đang chọn.
+     */
     @GetMapping("/")
     public String home(
             @RequestParam(required = false) Long categoryId,

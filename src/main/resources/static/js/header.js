@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
    RENDER ACCOUNT
 ============================== */
 
+/** Tạo menu tài khoản dropdown (hồ sơ, đơn hàng, trang quản trị nếu là ADMIN, đăng xuất). */
 function createAccountMenu(user, wrapperId) {
   const wrapper = document.createElement("div");
   wrapper.className = "account-menu-wrapper";
@@ -71,6 +72,7 @@ function createAccountMenu(user, wrapperId) {
   return wrapper;
 }
 
+/** Hiển thị nút đăng nhập/đăng ký hoặc menu tài khoản trên thanh header trang chủ. */
 function renderHomeAccount(user) {
   const accountLink = document.getElementById("accountLink");
   if (!accountLink) return;
@@ -91,6 +93,7 @@ function renderHomeAccount(user) {
   accountLink.replaceWith(wrapper);
 }
 
+/** Hiển thị nút đăng nhập/đăng ký hoặc menu tài khoản trên header trang sản phẩm. */
 function renderProductsAccount(user) {
   const container = document.getElementById("headerAccount");
   if (!container) return;
@@ -116,6 +119,7 @@ function renderProductsAccount(user) {
    ACCOUNT DROPDOWN
 ============================== */
 
+/** Gắn sự kiện click toàn trang để đóng/mở menu tài khoản và đóng khi click ra ngoài. */
 function bindAccountMenu() {
   document.addEventListener("click", function (event) {
     document.querySelectorAll(".account-menu-wrapper").forEach((wrapper) => {
@@ -141,6 +145,7 @@ function bindAccountMenu() {
   });
 }
 
+/** Đóng toàn bộ dropdown menu tài khoản đang mở trên trang. */
 function closeAllAccountMenus() {
   document.querySelectorAll(".account-menu-wrapper").forEach((wrapper) => {
     const trigger = wrapper.querySelector(".account-menu-trigger");
@@ -157,6 +162,7 @@ function closeAllAccountMenus() {
    PROFILE MODAL
 ============================== */
 
+/** Tạo DOM cho modal cập nhật thông tin cá nhân và gắn các sự kiện đóng/lưu/ESC. */
 function createProfileModal() {
   if (document.getElementById("profileModal")) return;
 
@@ -238,6 +244,7 @@ function createProfileModal() {
   });
 }
 
+/** Mở modal hồ sơ và gọi GET /api/users/me để điền thông tin người dùng hiện tại. */
 async function openProfileModal() {
   const modal = document.getElementById("profileModal");
   const message = document.getElementById("profileMessage");
@@ -284,6 +291,7 @@ async function openProfileModal() {
   }
 }
 
+/** Gửi PUT /api/users/me để lưu họ tên/SĐT mới, đồng thời cập nhật localStorage và header. */
 async function saveProfile(event) {
   event.preventDefault();
 
@@ -360,6 +368,7 @@ async function saveProfile(event) {
   }
 }
 
+/** Đóng modal thông tin cá nhân. */
 function closeProfileModal() {
   const modal = document.getElementById("profileModal");
 
@@ -370,6 +379,7 @@ function closeProfileModal() {
    NOTIFICATION BADGE
 ============================== */
 
+  /** Gọi API đếm số thông báo chưa đọc và cập nhật badge trên biểu tượng chuông header. */
   async function loadNotificationCount() {
     const notificationLinks = document.querySelectorAll(
       ".notification-link, .header-notification",

@@ -24,6 +24,7 @@ const ORDERS_PER_PAGE = 5;
    INITIALIZE
 ============================== */
 
+/** Gắn sự kiện lọc trạng thái, phân trang, đóng modal chi tiết và nạp đơn hàng của user. */
 function initializeOrdersPage(user) {
     document.getElementById("statusFilter")
         .addEventListener("change", function () {
@@ -74,6 +75,7 @@ function initializeOrdersPage(user) {
    API
 ============================== */
 
+/** Gọi API lấy lịch sử đơn hàng của user, sắp xếp mới nhất trước rồi cập nhật tóm tắt và bảng. */
 async function loadOrders(userId) {
     const message = document.getElementById("ordersMessage");
     const tableWrapper = document.getElementById("ordersTableWrapper");
@@ -129,10 +131,12 @@ async function loadOrders(userId) {
    SUMMARY
 ============================== */
 
+/** Chuẩn hóa chuỗi trạng thái đơn hàng sang chữ hoa đã cắt khoảng trắng. */
 function normalizeStatus(status) {
     return String(status || "").trim().toUpperCase();
 }
 
+/** Đếm tổng số đơn và số lượng theo nhóm trạng thái để hiển thị ở các thẻ thống kê. */
 function updateOrderSummary() {
     document.getElementById("totalOrders").textContent =
         allOrders.length;
@@ -159,6 +163,7 @@ function updateOrderSummary() {
    FILTER
 ============================== */
 
+/** Lọc danh sách allOrders theo trạng thái được chọn trong dropdown rồi vẽ lại bảng. */
 function filterOrders() {
     const selectedStatus =
         document.getElementById("statusFilter").value;
@@ -178,6 +183,7 @@ function filterOrders() {
    RENDER ORDERS
 ============================== */
 
+/** Phân trang và render danh sách đơn hàng ra bảng HTML, kèm nút xem chi tiết từng đơn. */
 function renderOrders() {
     const message = document.getElementById("ordersMessage");
     const tableWrapper = document.getElementById("ordersTableWrapper");
@@ -277,6 +283,7 @@ function renderOrders() {
    STATUS
 ============================== */
 
+/** Ánh xạ mã trạng thái đơn hàng sang nhãn tiếng Việt và class CSS tương ứng. */
 function getStatusInfo(status) {
     const statusMap = {
         PENDING: {
@@ -311,6 +318,7 @@ function getStatusInfo(status) {
     };
 }
 
+/** Tạo phần tử span badge hiển thị trạng thái đơn hàng. */
 function createStatusBadge(status) {
     const info = getStatusInfo(status);
 
@@ -325,6 +333,7 @@ function createStatusBadge(status) {
    ORDER DETAIL
 ============================== */
 
+/** Mở modal và dựng nội dung chi tiết đơn hàng (thông tin giao hàng, bảng sản phẩm, tổng tiền). */
 function showOrderDetail(order) {
     const modal = document.getElementById("orderModal");
     const orderId = document.getElementById("detailOrderId");
@@ -419,6 +428,7 @@ function showOrderDetail(order) {
     modal.hidden = false;
 }
 
+/** Tạo một dòng thông tin "Nhãn: Giá trị" cho modal chi tiết đơn hàng. */
 function createDetailText(label, value) {
     const paragraph = document.createElement("p");
 
@@ -433,6 +443,7 @@ function createDetailText(label, value) {
     return paragraph;
 }
 
+/** Ẩn modal chi tiết đơn hàng. */
 function closeOrderModal() {
     document.getElementById("orderModal").hidden = true;
 }
@@ -441,10 +452,12 @@ function closeOrderModal() {
    FORMAT
 ============================== */
 
+/** Định dạng số tiền theo chuẩn Việt Nam (VND). */
 function formatCurrency(amount) {
     return Number(amount || 0).toLocaleString("vi-VN") + " đ";
 }
 
+/** Định dạng chuỗi ngày giờ sang dd/MM/yyyy HH:mm theo locale vi-VN. */
 function formatDate(dateValue) {
     if (!dateValue) return "Không xác định";
 

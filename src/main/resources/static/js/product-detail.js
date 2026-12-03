@@ -27,11 +27,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const originalButtonText = addToCartButton.textContent.trim();
 
+    /** Hiển thị thông báo lỗi hoặc thành công ngay dưới nút thêm vào giỏ. */
     function showMessage(message, type) {
         cartMessage.textContent = message;
         cartMessage.className = "cart-message " + type;
     }
 
+    /** Bật/tắt các nút tăng giảm số lượng và nút thêm vào giỏ dựa theo tồn kho hiện tại. */
     function updateQuantityButtons() {
         const quantity = Number(quantityInput.value);
 
@@ -41,6 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
         addToCartButton.disabled = stock <= 0;
     }
 
+    /** Cập nhật ảnh sản phẩm (hoặc ảnh mặc định khi thiếu URL) mỗi khi đổi biến thể. */
     function updateProductImage(imageUrl, altText) {
         if (imageUrl && imageUrl.trim() !== "") {
             if (productImage) {

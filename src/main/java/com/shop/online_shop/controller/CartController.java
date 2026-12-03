@@ -29,7 +29,9 @@ public class CartController {
         this.userRepository = userRepository;
     }
 
-    // Kiểm tra user trong JWT có đúng với userId trên URL không
+    /**
+     * Kiểm tra người dùng đang đăng nhập trong JWT có khớp với userId trên đường dẫn hay không.
+     */
     private boolean isOwner(Long userId, Authentication authentication) {
         User user = userRepository.findByEmail(authentication.getName())
                 .orElseThrow(() -> new RuntimeException(
@@ -38,6 +40,9 @@ public class CartController {
         return user.getId().equals(userId);
     }
 
+    /**
+     * Thêm sản phẩm với số lượng chỉ định vào giỏ hàng sau khi kiểm tra quyền sở hữu.
+     */
     @PostMapping("/{userId}/items")
     public ResponseEntity<?> addToCart(
             @PathVariable Long userId,
@@ -69,6 +74,9 @@ public class CartController {
         }
     }
 
+    /**
+     * Lấy danh sách sản phẩm và tổng tiền trong giỏ hàng sau khi kiểm tra quyền sở hữu.
+     */
     @GetMapping("/{userId}")
     public ResponseEntity<?> getCart(
             @PathVariable Long userId,
@@ -89,6 +97,9 @@ public class CartController {
         }
     }
 
+    /**
+     * Cập nhật số lượng của một sản phẩm trong giỏ hàng sau khi kiểm tra quyền sở hữu.
+     */
     @PutMapping("/{userId}/items/{productId}")
     public ResponseEntity<?> updateCartItem(
             @PathVariable Long userId,
@@ -121,6 +132,9 @@ public class CartController {
         }
     }
 
+    /**
+     * Xóa một sản phẩm khỏi giỏ hàng sau khi kiểm tra quyền sở hữu.
+     */
     @DeleteMapping("/{userId}/items/{productId}")
     public ResponseEntity<?> removeFromCart(
             @PathVariable Long userId,

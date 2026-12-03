@@ -8,5 +8,6 @@ import java.util.Optional;
 
 public interface CartRepository extends JpaRepository<Cart, Long> {
 
+    /** Tìm giỏ hàng gắn với userId tương ứng. */
     Optional<Cart> findByUserId(Long userId);
 }

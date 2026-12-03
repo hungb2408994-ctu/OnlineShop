@@ -39,6 +39,10 @@ public class ProductsPageController {
         this.productModelRepository = productModelRepository;
     }
 
+    /**
+     * Hiển thị trang danh sách sản phẩm: tìm kiếm/lọc các sản phẩm ACTIVE, gom biến thể
+     * theo ProductModel để tránh lặp thẻ, sắp xếp theo giá hoặc ngày tạo và phân trang kết quả.
+     */
     @GetMapping("/products")
     public String products(
             @RequestParam(required = false) String keyword,

@@ -9,15 +9,21 @@ const checkoutItems = document.getElementById("checkoutItems");
 const checkoutMessage = document.getElementById("checkoutMessage");
 const placeOrderButton = document.getElementById("placeOrderButton");
 
+/** Định dạng số tiền sang chuỗi tiền tệ Việt Nam (VND). */
 function formatCurrency(amount) {
     return new Intl.NumberFormat("vi-VN").format(amount) + " ₫";
 }
 
+/** Hiển thị thông báo lỗi hoặc thành công trên trang thanh toán. */
 function showMessage(message, type = "error") {
     checkoutMessage.textContent = message;
     checkoutMessage.className = "message " + type;
 }
 
+/**
+ * Gửi request API kèm JWT Bearer token; tự xóa phiên và chuyển sang trang đăng nhập
+ * nếu nhận mã 401.
+ */
 async function apiRequest(url, options = {}) {
 
     const token = getAccessToken();
@@ -50,6 +56,10 @@ async function apiRequest(url, options = {}) {
     return data;
 }
 
+/**
+ * Tải thông tin người dùng (/api/users/me) để điền sẵn họ tên/email và nạp giỏ hàng
+ * hiện tại để hiển thị tóm tắt đơn hàng.
+ */
 async function loadCheckout() {
 
     try {
@@ -87,6 +97,9 @@ async function loadCheckout() {
     }
 }
 
+/**
+ * Render danh sách sản phẩm sẽ đặt và tổng tiền; khóa nút đặt hàng nếu giỏ hàng trống.
+ */
 function renderCheckoutItems(cart) {
 
     const items = cart.items || [];

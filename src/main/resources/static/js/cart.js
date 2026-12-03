@@ -8,15 +8,21 @@ const cartMessage = document.getElementById("cartMessage");
 
 let currentUserId = null;
 
+/** Định dạng số tiền sang chuỗi tiền tệ Việt Nam (VND). */
 function formatCurrency(amount) {
     return new Intl.NumberFormat("vi-VN").format(amount) + " ₫";
 }
 
+/** Hiển thị thông báo trạng thái (lỗi hoặc thành công) trên trang giỏ hàng. */
 function showMessage(message, type = "error") {
     cartMessage.textContent = message;
     cartMessage.className = "cart-message " + type;
 }
 
+/**
+ * Gửi request API kèm JWT trong header Authorization; tự động xóa phiên và chuyển
+ * về trang đăng nhập nếu máy chủ trả về 401.
+ */
 async function apiRequest(url, options = {}) {
     const token = getAccessToken();
 
@@ -44,6 +50,9 @@ async function apiRequest(url, options = {}) {
     return data;
 }
 
+/**
+ * Tải thông tin người dùng hiện tại và dữ liệu giỏ hàng từ API rồi gọi renderCart.
+ */
 async function loadCart() {
     try {
         const token = getAccessToken();
@@ -65,6 +74,10 @@ async function loadCart() {
     }
 }
 
+/**
+ * Hiển thị danh sách sản phẩm trong giỏ hàng kèm nút tăng/giảm số lượng, nút xóa
+ * và tổng số lượng/tổng tiền; nếu giỏ trống thì hiện giao diện giỏ hàng trống.
+ */
 function renderCart(cart) {
     const items = cart.items || [];
 
@@ -142,6 +155,9 @@ function renderCart(cart) {
         formatCurrency(cart.totalAmount);
 }
 
+/**
+ * Gọi API PUT để cập nhật số lượng sản phẩm trong giỏ hàng rồi tải lại giỏ hàng.
+ */
 async function updateQuantity(productId, quantity) {
     try {
         await apiRequest(
@@ -160,6 +176,9 @@ async function updateQuantity(productId, quantity) {
     }
 }
 
+/**
+ * Gọi API DELETE để xóa một sản phẩm khỏi giỏ hàng rồi tải lại giỏ hàng.
+ */
 async function removeItem(productId) {
     try {
         await apiRequest(

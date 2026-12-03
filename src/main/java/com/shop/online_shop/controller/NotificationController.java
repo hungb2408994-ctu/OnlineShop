@@ -27,7 +27,9 @@ public class NotificationController {
         this.userRepository = userRepository;
     }
 
-    // Lấy thông báo của người dùng hiện tại
+    /**
+     * Lấy danh sách thông báo của người dùng đang đăng nhập dựa trên JWT.
+     */
     @GetMapping
     public List<NotificationResponse> getNotifications(
             Authentication authentication) {
@@ -37,7 +39,9 @@ public class NotificationController {
         return notificationService.getNotifications(userId);
     }
 
-    // Đếm số thông báo chưa đọc
+    /**
+     * Đếm số lượng thông báo chưa đọc của người dùng hiện tại.
+     */
     @GetMapping("/unread-count")
     public long getUnreadCount(Authentication authentication) {
 
@@ -46,7 +50,9 @@ public class NotificationController {
         return notificationService.getUnreadCount(userId);
     }
 
-    // Đánh dấu một thông báo đã đọc
+    /**
+     * Đánh dấu một thông báo thuộc về người dùng hiện tại là đã đọc.
+     */
     @PutMapping("/{id}/read")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void markAsRead(
@@ -58,7 +64,9 @@ public class NotificationController {
         notificationService.markAsRead(id, userId);
     }
 
-    // Đánh dấu tất cả thông báo đã đọc
+    /**
+     * Đánh dấu toàn bộ thông báo của người dùng hiện tại là đã đọc.
+     */
     @PutMapping("/read-all")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void markAllAsRead(Authentication authentication) {
@@ -68,7 +76,9 @@ public class NotificationController {
         notificationService.markAllAsRead(userId);
     }
 
-    // Xóa một thông báo
+    /**
+     * Xóa một thông báo thuộc về người dùng hiện tại theo ID.
+     */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteNotification(
@@ -80,7 +90,9 @@ public class NotificationController {
         notificationService.deleteNotification(id, userId);
     }
 
-    // Lấy ID người dùng từ JWT
+    /**
+     * Trích xuất email từ Authentication (JWT) và tra cứu userId tương ứng trong UserRepository.
+     */
     private Long getCurrentUserId(Authentication authentication) {
 
         if (authentication == null || !authentication.isAuthenticated()) {

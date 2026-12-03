@@ -30,6 +30,9 @@ public class OrderController {
         this.userRepository = userRepository;
     }
 
+    /**
+     * Kiểm tra người dùng đang xác thực có khớp với userId yêu cầu hay không.
+     */
     private boolean isOwner(Long userId, Authentication authentication) {
 
         if (authentication == null) {
@@ -42,6 +45,10 @@ public class OrderController {
         return user.getId().equals(userId);
     }
 
+    /**
+     * Thực hiện đặt hàng (checkout) từ giỏ hàng của người dùng với địa chỉ giao hàng,
+     * trả về 201 Created kèm thông tin đơn hàng mới.
+     */
     @PostMapping("/checkout/{userId}")
     public ResponseEntity<?> checkout(
             @PathVariable Long userId,
@@ -67,6 +74,9 @@ public class OrderController {
         }
     }
 
+    /**
+     * Lấy lịch sử đơn hàng của người dùng sau khi xác minh quyền sở hữu.
+     */
     @GetMapping("/{userId}")
     public ResponseEntity<?> getOrderHistory(
             @PathVariable Long userId,
@@ -88,6 +98,9 @@ public class OrderController {
         }
     }
 
+    /**
+     * Lấy thống kê tổng quan đơn hàng (số đơn, tổng chi tiêu...) của người dùng.
+     */
     @GetMapping("/{userId}/summary")
     public ResponseEntity<?> getOrderSummary(
             @PathVariable Long userId,
@@ -110,6 +123,9 @@ public class OrderController {
         }
     }
 
+    /**
+     * Tính tổng tiền của một đơn hàng thuộc về người dùng hiện tại thông qua stored function/service.
+     */
     @GetMapping("/{orderId}/total")
     public ResponseEntity<?> calculateOrderTotal(
             @PathVariable Long orderId,

@@ -40,6 +40,11 @@ public class OrderService {
                 this.notificationRepository = notificationRepository;
         }
 
+        /**
+         * Đặt hàng từ giỏ hàng hiện tại của người dùng: kiểm tra địa chỉ giao hàng, trạng thái
+         * ACTIVE và tồn kho từng sản phẩm, trừ tồn kho, tạo đơn hàng kèm OrderItem, gửi thông
+         * báo cho khách hàng lẫn tất cả ADMIN rồi làm trống giỏ hàng.
+         */
         @Transactional
         public OrderResponse checkout(Long userId, String shippingAddress) {
 
@@ -165,6 +170,9 @@ public class OrderService {
                                 responseItems);
         }
 
+        /**
+         * Lấy lịch sử đơn hàng của một người dùng theo thứ tự mới nhất trước và chuyển sang DTO.
+         */
         @Transactional(readOnly = true)
         public List<OrderResponse> getOrderHistory(Long userId) {
 
@@ -204,6 +212,10 @@ public class OrderService {
                 return responses;
         }
 
+        /**
+         * Tính tổng tiền đơn hàng bằng hàm MySQL thông qua OrderRepository sau khi xác minh
+         * đơn hàng thuộc về đúng người dùng.
+         */
         @Transactional(readOnly = true)
         public BigDecimal calculateOrderTotal(Long orderId, Long userId) {
 
@@ -216,6 +228,10 @@ public class OrderService {
                 return orderRepository.calculateOrderTotal(orderId);
         }
 
+        /**
+         * Gọi stored procedure sp_user_order_summary để thống kê số lượng đơn theo từng trạng thái
+         * và tổng chi tiêu đã hoàn thành của người dùng.
+         */
         @Transactional(readOnly = true)
         public OrderSummaryResponse getOrderSummary(Long userId) {
 
@@ -232,7 +248,9 @@ public class OrderService {
                                 userId);
         }
 
-        // ADMIN: Lấy tất cả đơn hàng
+        /**
+         * Lấy toàn bộ đơn hàng trong hệ thống (mới nhất trước) cho trang quản trị.
+         */
         @Transactional(readOnly = true)
         public List<OrderResponse> getAllOrders() {
                 List<Order> orders = orderRepository.findAllByOrderByOrderDateDesc();
@@ -246,7 +264,9 @@ public class OrderService {
                 return responses;
         }
 
-        // ADMIN: Lấy chi tiết một đơn hàng
+        /**
+         * Lấy thông tin chi tiết một đơn hàng theo ID cho trang quản trị.
+         */
         @Transactional(readOnly = true)
         public OrderResponse getOrderById(Long orderId) {
                 Order order = orderRepository.findById(orderId)
@@ -255,7 +275,9 @@ public class OrderService {
                 return convertToOrderResponse(order);
         }
 
-        // ADMIN: Tìm kiếm đơn hàng
+        /**
+         * Tìm kiếm đơn hàng theo từ khóa; nếu từ khóa rỗng thì trả về toàn bộ danh sách.
+         */
         @Transactional(readOnly = true)
         public List<OrderResponse> searchOrders(String keyword) {
                 if (keyword == null || keyword.trim().isEmpty()) {
@@ -273,7 +295,9 @@ public class OrderService {
                 return responses;
         }
 
-        // ADMIN: Lọc đơn hàng theo trạng thái
+        /**
+         * Lọc danh sách đơn hàng theo trạng thái (không phân biệt hoa thường).
+         */
         @Transactional(readOnly = true)
         public List<OrderResponse> getOrdersByStatus(String status) {
                 if (status == null || status.trim().isEmpty()) {
@@ -292,7 +316,11 @@ public class OrderService {
                 return responses;
         }
 
-        // ADMIN: Cập nhật trạng thái đơn hàng
+        /**
+         * Cập nhật trạng thái đơn hàng theo quy trình hợp lệ (PENDING -> CONFIRMED/CANCELLED,
+         * CONFIRMED -> SHIPPING/CANCELLED, SHIPPING -> COMPLETED); hoàn lại tồn kho nếu hủy
+         * và gửi thông báo cho khách hàng.
+         */
         @Transactional
         public OrderResponse updateOrderStatus(Long orderId, String newStatus) {
 
@@ -378,7 +406,9 @@ public class OrderService {
                 return convertToOrderResponse(savedOrder);
         }
 
-        // Chuyển Order Entity thành OrderResponse
+        /**
+         * Ánh xạ thực thể Order và danh sách OrderItem sang DTO OrderResponse.
+         */
         private OrderResponse convertToOrderResponse(Order order) {
 
                 List<OrderItemResponse> items = new ArrayList<>();
@@ -405,6 +435,9 @@ public class OrderService {
                                 items);
         }
 
+        /**
+         * Quy đổi mã trạng thái đơn hàng tiếng Anh sang tên hiển thị tiếng Việt.
+         */
         private String getStatusDisplayName(String status) {
 
                 return switch (status) {

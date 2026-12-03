@@ -32,6 +32,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         this.userRepository = userRepository;
     }
 
+    /**
+     * Bộ lọc chạy một lần mỗi request: trích xuất JWT từ header hoặc cookie, kiểm tra
+     * hợp lệ, nạp thông tin người dùng đang hoạt động và gán quyền ROLE_ vào SecurityContext.
+     */
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,

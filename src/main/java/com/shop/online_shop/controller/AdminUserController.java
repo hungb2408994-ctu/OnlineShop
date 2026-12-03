@@ -20,13 +20,17 @@ public class AdminUserController {
         this.adminUserService = adminUserService;
     }
 
-    // 1. Danh sách người dùng
+    /**
+     * Lấy danh sách toàn bộ người dùng cho bảng quản lý tài khoản.
+     */
     @GetMapping
     public ResponseEntity<List<AdminUserResponse>> getAllUsers() {
         return ResponseEntity.ok(adminUserService.getAllUsers());
     }
 
-    // 2. Tìm kiếm người dùng
+    /**
+     * Tìm kiếm người dùng theo từ khóa (đã cắt khoảng trắng) trên tên và email.
+     */
     @GetMapping("/search")
     public ResponseEntity<List<AdminUserResponse>> searchUsers(
             @RequestParam String keyword
@@ -36,7 +40,9 @@ public class AdminUserController {
         );
     }
 
-    // 3. Chi tiết người dùng
+    /**
+     * Lấy thông tin chi tiết của một người dùng theo ID.
+     */
     @GetMapping("/{id}")
     public ResponseEntity<AdminUserResponse> getUserById(
             @PathVariable Long id
@@ -46,7 +52,10 @@ public class AdminUserController {
         );
     }
 
-    // 4. Khóa / mở khóa tài khoản
+    /**
+     * Khóa hoặc mở khóa tài khoản theo cờ "active", truyền email admin hiện tại
+     * để ngăn việc tự khóa tài khoản của chính mình.
+     */
     @PutMapping("/{id}/status")
     public ResponseEntity<?> updateUserStatus(
             @PathVariable Long id,

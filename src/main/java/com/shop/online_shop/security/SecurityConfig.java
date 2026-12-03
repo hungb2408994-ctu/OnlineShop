@@ -56,6 +56,10 @@ public class SecurityConfig {
                         </html>
                         """;
 
+        /**
+         * Cấu hình chuỗi filter bảo mật stateless dùng JWT: tắt CSRF, phân quyền các route
+         * công khai, trang/API ADMIN và gắn JwtAuthenticationFilter trước filter đăng nhập mặc định.
+         */
         @Bean
         public SecurityFilterChain securityFilterChain(
                         HttpSecurity http,
@@ -201,6 +205,7 @@ public class SecurityConfig {
                                                 + "\"message\":\"Bạn không có quyền truy cập chức năng này!\"}");
         }
 
+        /** Kiểm tra request có ưu tiên nhận nội dung HTML (từ trình duyệt) hay không. */
         private boolean isHtmlRequest(HttpServletRequest request) {
 
                 String accept = request.getHeader("Accept");
@@ -208,6 +213,7 @@ public class SecurityConfig {
                 return accept != null && accept.contains("text/html");
         }
 
+        /** Ghép URI và query string thành đường dẫn đầy đủ để chuyển hướng sau khi đăng nhập. */
         private String buildRequestPath(HttpServletRequest request) {
 
                 String path = request.getRequestURI();

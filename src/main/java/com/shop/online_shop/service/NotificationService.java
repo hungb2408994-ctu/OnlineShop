@@ -22,6 +22,9 @@ public class NotificationService {
         this.notificationRepository = notificationRepository;
     }
 
+    /**
+     * Lấy danh sách thông báo của người dùng theo thứ tự mới nhất trước và chuyển sang DTO.
+     */
     @Transactional(readOnly = true)
     public List<NotificationResponse> getNotifications(Long userId) {
 
@@ -40,11 +43,17 @@ public class NotificationService {
                 .toList();
     }
 
+    /**
+     * Đếm số thông báo chưa đọc của một người dùng.
+     */
     @Transactional(readOnly = true)
     public long getUnreadCount(Long userId) {
         return notificationRepository.countByUser_IdAndReadFalse(userId);
     }
 
+    /**
+     * Tìm thông báo theo ID và userId sở hữu rồi đánh dấu là đã đọc.
+     */
     @Transactional
     public void markAsRead(Long notificationId, Long userId) {
 
@@ -58,11 +67,13 @@ public class NotificationService {
         notificationRepository.save(notification);
     }
 
+    /**
+     * Đánh dấu tất cả thông báo của người dùng là đã đọc và lưu hàng loạt.
+     */
     @Transactional
     public void markAllAsRead(Long userId) {
 
         List<Notification> notifications = notificationRepository.findByUser_IdOrderByCreatedAtDesc(userId);
-
         for (Notification notification : notifications) {
             notification.setRead(true);
         }
@@ -70,6 +81,9 @@ public class NotificationService {
         notificationRepository.saveAll(notifications);
     }
 
+    /**
+     * Xóa một thông báo sau khi xác minh thông báo đó thuộc về userId tương ứng.
+     */
     @Transactional
     public void deleteNotification(Long notificationId, Long userId) {
 
