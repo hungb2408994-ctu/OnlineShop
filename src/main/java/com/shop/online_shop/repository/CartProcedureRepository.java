@@ -9,7 +9,6 @@ import org.springframework.stereotype.Repository;
 import org.springframework.jdbc.core.ConnectionCallback;
 
 import java.sql.CallableStatement;
-import java.sql.Connection;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

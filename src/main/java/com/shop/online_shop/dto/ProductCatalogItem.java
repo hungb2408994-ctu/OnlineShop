@@ -5,7 +5,6 @@ import com.shop.online_shop.entity.ProductModel;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.Comparator;
 import java.util.List;
 
 public class ProductCatalogItem {
