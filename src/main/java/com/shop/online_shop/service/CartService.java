@@ -8,7 +8,6 @@ import com.shop.online_shop.repository.CartItemRepository;
 import com.shop.online_shop.repository.CartRepository;
 import com.shop.online_shop.repository.ProductRepository;
 import com.shop.online_shop.repository.UserRepository;
-import com.shop.online_shop.dto.CartItemResponse;
 import com.shop.online_shop.dto.CartResponse;
 import com.shop.online_shop.repository.CartProcedureRepository;
 

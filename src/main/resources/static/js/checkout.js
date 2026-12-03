@@ -182,7 +182,7 @@ checkoutForm.addEventListener("submit", async function (event) {
 
         // Chuyển đến lịch sử đơn hàng sau khi đặt thành công
         setTimeout(() => {
-            window.location.href = "/orders";
+            window.location.href = "/my-orders";
         }, 1500);
 
     } catch (error) {
