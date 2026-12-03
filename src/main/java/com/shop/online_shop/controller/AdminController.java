@@ -10,6 +10,9 @@ import java.util.Map;
 @RequestMapping("/api/admin")
 public class AdminController {
 
+    /**
+     * Kiểm tra quyền ADMIN và trả về thông báo xác nhận.
+     */
     @GetMapping("/test")
     public Map<String, String> testAdmin() {
         return Map.of(

@@ -36,6 +36,11 @@ public class CartService {
                 this.cartProcedureRepository = cartProcedureRepository;
         }
 
+        /**
+         * Thêm sản phẩm vào giỏ hàng: kiểm tra số lượng, người dùng, trạng thái ACTIVE của
+         * sản phẩm, tự tạo giỏ hàng nếu chưa có rồi gọi stored procedure kiểm tra tồn kho
+         * và cộng dồn số lượng.
+         */
         @Transactional
         public CartItem addToCart(Long userId, Long productId, Integer quantity) {
 
@@ -82,6 +87,9 @@ public class CartService {
                                                 "Không thể thêm sản phẩm vào giỏ hàng!"));
         }
 
+        /**
+         * Lấy thông tin giỏ hàng và tổng tiền của người dùng thông qua stored procedure.
+         */
         @Transactional(readOnly = true)
         public CartResponse getCart(Long userId) {
 
@@ -101,6 +109,10 @@ public class CartService {
                                 user.getId());
         }
 
+        /**
+         * Cập nhật số lượng của một sản phẩm đã có trong giỏ hàng bằng stored procedure
+         * (có kiểm tra tồn kho phía MySQL) và trả về bản ghi đã cập nhật.
+         */
         @Transactional
         public CartItem updateCartItem(
                         Long userId,
@@ -136,6 +148,9 @@ public class CartService {
                                                 "Không thể cập nhật sản phẩm trong giỏ hàng!"));
         }
 
+        /**
+         * Xóa một sản phẩm khỏi giỏ hàng của người dùng thông qua stored procedure.
+         */
         @Transactional
         public void removeFromCart(Long userId, Long productId) {
 

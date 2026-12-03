@@ -22,14 +22,18 @@ public class JwtService {
     @Value("${security.jwt.expiration}")
     private long expiration;
 
-    // Tạo khóa bí mật để ký JWT
+    /**
+     * Tạo HMAC-SHA SecretKey từ chuỗi bí mật cấu hình để ký và xác minh JWT.
+     */
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(
                 secret.getBytes(StandardCharsets.UTF_8)
         );
     }
 
-    // Tạo JWT Token từ email người dùng
+    /**
+     * Sinh JWT access token với subject là email, kèm thời điểm phát hành và hết hạn.
+     */
     public String generateToken(String email) {
 
         Date now = new Date();
@@ -46,19 +50,25 @@ public class JwtService {
                 .compact();
     }
 
-    // Lấy email từ JWT Token
+    /**
+     * Giải mã token và trích xuất email (subject) của người dùng.
+     */
     public String extractUsername(String token) {
 
         return extractAllClaims(token).getSubject();
     }
 
-    // Thời gian sống của token (mili giây), dùng để đặt Max-Age cho cookie
+    /**
+     * Trả về thời gian sống của token (mili giây) để cấu hình Max-Age cho cookie.
+     */
     public long getExpirationMillis() {
 
         return expiration;
     }
 
-    // Kiểm tra Token có hợp lệ không
+    /**
+     * Kiểm tra tính hợp lệ và hạn sử dụng của JWT bằng cách thử giải mã chữ ký.
+     */
     public boolean isTokenValid(String token) {
 
         try {
@@ -70,7 +80,9 @@ public class JwtService {
         }
     }
 
-    // Đọc toàn bộ thông tin trong Token
+    /**
+     * Phân tích và trả về toàn bộ payload Claims từ JWT đã ký.
+     */
     private Claims extractAllClaims(String token) {
 
         return Jwts.parser()

@@ -20,6 +20,10 @@ public class AuthService {
         this.userRepository = userRepository;
     }
 
+    /**
+     * Đăng ký người dùng mới: kiểm tra trùng email, gán quyền USER mặc định,
+     * mã hóa mật khẩu bằng BCrypt và lưu xuống database.
+     */
     public User register(RegisterRequest request) {
 
         // 1. Kiểm tra email đã tồn tại
@@ -44,6 +48,9 @@ public class AuthService {
         return userRepository.save(user);
     }
 
+    /**
+     * Xác thực người dùng bằng email và kiểm tra mật khẩu thô với hash BCrypt đã lưu.
+     */
     public User login(String email, String password) {
 
         // 1. Tìm tài khoản bằng email

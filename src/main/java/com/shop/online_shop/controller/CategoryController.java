@@ -20,13 +20,17 @@ public class CategoryController {
         this.categoryRepository = categoryRepository;
     }
 
-    // 1. Lấy danh sách danh mục
+    /**
+     * Lấy toàn bộ danh sách danh mục từ CategoryRepository.
+     */
     @GetMapping
     public List<Category> getAllCategories() {
         return categoryRepository.findAll();
     }
 
-    // 2. Lấy danh mục theo ID
+    /**
+     * Tìm danh mục theo ID; trả về 200 OK nếu có hoặc 404 Not Found nếu không tồn tại.
+     */
     @GetMapping("/{id}")
     public ResponseEntity<Category> getCategoryById(
             @PathVariable Long id) {
@@ -36,7 +40,9 @@ public class CategoryController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // 3. Thêm danh mục
+    /**
+     * Tạo danh mục mới sau khi kiểm tra tên không rỗng và cắt khoảng trắng hai đầu.
+     */
     @PostMapping
     public ResponseEntity<?> addCategory(
             @RequestBody Category category) {
@@ -57,7 +63,9 @@ public class CategoryController {
                 .body(savedCategory);
     }
 
-    // 4. Cập nhật danh mục
+    /**
+     * Cập nhật tên danh mục theo ID; trả về 400 nếu tên rỗng hoặc 404 nếu không tìm thấy.
+     */
     @PutMapping("/{id}")
     public ResponseEntity<?> updateCategory(
             @PathVariable Long id,
@@ -85,7 +93,9 @@ public class CategoryController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // 5. Xóa danh mục
+    /**
+     * Xóa danh mục theo ID nếu tồn tại và trả về 204 No Content.
+     */
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteCategory(
             @PathVariable Long id) {

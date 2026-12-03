@@ -34,6 +34,9 @@ public class AuthController {
         this.jwtService = jwtService;
     }
 
+    /**
+     * Đăng ký tài khoản khách hàng mới qua AuthService và trả về 201 Created cùng thông tin cơ bản.
+     */
     @PostMapping("/register")
     public ResponseEntity<?> register(
             @Valid @RequestBody RegisterRequest request) {
@@ -58,6 +61,10 @@ public class AuthController {
         }
     }
 
+    /**
+     * Xác thực đăng nhập qua AuthService, tạo JWT, lưu vào HttpOnly cookie cho trang
+     * render phía server (/admin/**) và trả về token cùng thông tin người dùng cho API client.
+     */
     @PostMapping("/login")
     public ResponseEntity<?> login(
             @Valid @RequestBody LoginRequest request,
@@ -101,6 +108,9 @@ public class AuthController {
         }
     }
 
+    /**
+     * Đăng xuất bằng cách ghi đè cookie JWT với giá trị rỗng và maxAge = 0.
+     */
     @PostMapping("/logout")
     public ResponseEntity<?> logout(HttpServletResponse response) {
 
@@ -115,6 +125,9 @@ public class AuthController {
         );
     }
 
+    /**
+     * Tạo cookie HttpOnly (SameSite=Lax) dùng để lưu hoặc xóa JWT access token.
+     */
     private ResponseCookie buildAccessTokenCookie(String value, long maxAgeMillis) {
 
         return ResponseCookie.from(AuthCookie.ACCESS_TOKEN, value)

@@ -20,6 +20,10 @@ public class ProductCatalogProcedureRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    /**
+     * Gọi stored procedure sp_search_active_products qua JdbcTemplate để tìm kiếm và lọc
+     * các sản phẩm đang ACTIVE theo từ khóa, danh mục và khoảng giá rồi ánh xạ sang Product.
+     */
     public List<Product> searchActiveProducts(
             String keyword,
             Long categoryId,

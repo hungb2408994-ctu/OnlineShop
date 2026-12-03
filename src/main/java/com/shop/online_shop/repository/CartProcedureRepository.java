@@ -23,6 +23,10 @@ public class CartProcedureRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    /**
+     * Gọi stored procedure sp_get_cart_details để lấy danh sách sản phẩm trong giỏ
+     * kèm thành tiền từng dòng và tổng tiền giỏ hàng.
+     */
     public CartResponse getCartResponse(Long cartId, Long userId) {
 
         String sql = """
@@ -63,6 +67,10 @@ public class CartProcedureRepository {
         );
     }
 
+    /**
+     * Gọi stored procedure sp_add_cart_item để thêm sản phẩm vào giỏ hàng
+     * (MySQL tự kiểm tra tồn kho và cộng dồn số lượng nếu đã có).
+     */
     public void addCartItem(
             Long cartId,
             Long productId,
@@ -88,6 +96,10 @@ public class CartProcedureRepository {
     }
 
 
+    /**
+     * Gọi stored procedure sp_update_cart_item để cập nhật số lượng mới của sản phẩm
+     * trong giỏ hàng kèm kiểm tra tồn kho phía MySQL.
+     */
     public void updateCartItem(Long cartId, Long productId, Integer quantity) {
         jdbcTemplate.execute(
             (ConnectionCallback<Void>) connection -> {
@@ -107,6 +119,9 @@ public class CartProcedureRepository {
     }
 
 
+    /**
+     * Gọi stored procedure sp_remove_cart_item để xóa một sản phẩm khỏi giỏ hàng.
+     */
     public void removeCartItem(Long cartId, Long productId) {
         jdbcTemplate.execute(
             (ConnectionCallback<Void>) connection -> {

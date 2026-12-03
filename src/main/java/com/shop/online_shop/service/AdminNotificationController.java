@@ -25,6 +25,9 @@ public class AdminNotificationController {
         this.userRepository = userRepository;
     }
 
+    /**
+     * Lấy thực thể Admin hiện tại từ Authentication (JWT) và kiểm tra vai trò ADMIN.
+     */
     private User getCurrentAdmin(Authentication authentication) {
 
         if (authentication == null) {
@@ -41,6 +44,9 @@ public class AdminNotificationController {
         return admin;
     }
 
+    /**
+     * Lấy danh sách thông báo của tài khoản Admin đang đăng nhập.
+     */
     @GetMapping
     public ResponseEntity<?> getNotifications(
             Authentication authentication) {
@@ -52,6 +58,9 @@ public class AdminNotificationController {
         );
     }
 
+    /**
+     * Trả về số lượng thông báo chưa đọc của Admin đang đăng nhập.
+     */
     @GetMapping("/unread-count")
     public ResponseEntity<?> getUnreadCount(
             Authentication authentication) {
@@ -64,6 +73,9 @@ public class AdminNotificationController {
         ));
     }
 
+    /**
+     * Đánh dấu một thông báo của Admin là đã đọc theo ID.
+     */
     @PutMapping("/{id}/read")
     public ResponseEntity<?> markAsRead(
             @PathVariable Long id,
@@ -78,6 +90,9 @@ public class AdminNotificationController {
         ));
     }
 
+    /**
+     * Đánh dấu toàn bộ thông báo của Admin hiện tại là đã đọc.
+     */
     @PutMapping("/read-all")
     public ResponseEntity<?> markAllAsRead(
             Authentication authentication) {

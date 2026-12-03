@@ -26,6 +26,10 @@ public class UserController {
         this.userRepository = userRepository;
     }
 
+    /**
+     * Lấy thông tin hồ sơ của người dùng hiện tại từ SecurityContext (JWT) và trả về
+     * các trường cơ bản (ẩn mật khẩu).
+     */
     @GetMapping("/me")
     public ResponseEntity<?> getCurrentUser() {
 
@@ -60,6 +64,9 @@ public class UserController {
         return ResponseEntity.ok(response);
     }
 
+    /**
+     * Cập nhật họ tên và số điện thoại cho người dùng đang đăng nhập dựa trên email trong JWT.
+     */
     @PutMapping("/me")
     public ResponseEntity<?> updateCurrentUser(
             @Valid @RequestBody UpdateProfileRequest request) {

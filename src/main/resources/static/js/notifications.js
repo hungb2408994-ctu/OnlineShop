@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 const NOTIFICATION_API = "/api/notifications";
 
+/** Gửi request tới API thông báo kèm JWT; tự đăng xuất nếu 401 và parse lỗi nếu thất bại. */
 async function notificationRequest(url, options = {}) {
     const response = await fetch(url, {
         ...options,
@@ -58,6 +59,7 @@ async function notificationRequest(url, options = {}) {
    LOAD NOTIFICATIONS
 ============================== */
 
+/** Tải danh sách thông báo của người dùng, render giao diện và đồng bộ badge trên header. */
 async function loadNotifications() {
     const list = document.getElementById("notificationList");
 
@@ -93,6 +95,7 @@ async function loadNotifications() {
    RENDER
 ============================== */
 
+/** Hiển thị danh sách thông báo ra DOM kèm nút xem đơn hàng, đánh dấu đã đọc và xóa. */
 function renderNotifications(notifications) {
     const list = document.getElementById("notificationList");
 
@@ -218,6 +221,7 @@ function renderNotifications(notifications) {
    SUMMARY
 ============================== */
 
+/** Cập nhật tổng số thông báo và số thông báo chưa đọc trên thanh tóm tắt. */
 function updateNotificationSummary(notifications) {
     const unreadCount = notifications.filter(
         notification => !notification.read
@@ -234,6 +238,7 @@ function updateNotificationSummary(notifications) {
    MARK AS READ
 ============================== */
 
+/** Gọi API PUT đánh dấu một thông báo là đã đọc và tải lại danh sách nếu shouldReload=true. */
 async function markNotificationAsRead(id, shouldReload = true) {
     await notificationRequest(
         `${NOTIFICATION_API}/${id}/read`,
@@ -250,6 +255,7 @@ async function markNotificationAsRead(id, shouldReload = true) {
     }
 }
 
+/** Gọi API PUT đánh dấu toàn bộ thông báo của người dùng là đã đọc. */
 async function markAllAsRead() {
     const button = document.getElementById("markAllReadBtn");
 
@@ -279,6 +285,7 @@ async function markAllAsRead() {
    DELETE
 ============================== */
 
+/** Gọi API DELETE để xóa một thông báo theo ID rồi tải lại danh sách. */
 async function deleteNotification(id) {
     await notificationRequest(
         `${NOTIFICATION_API}/${id}`,
@@ -297,6 +304,7 @@ async function deleteNotification(id) {
    UTILITIES
 ============================== */
 
+/** Định dạng chuỗi thời gian thông báo sang định dạng HH:mm dd/MM/yyyy. */
 function formatNotificationDate(dateString) {
     if (!dateString) return "";
 
@@ -315,12 +323,14 @@ function formatNotificationDate(dateString) {
     });
 }
 
+/** Escape ký tự HTML đặc biệt để hiển thị thông báo lỗi an toàn. */
 function escapeNotificationHTML(value) {
     const element = document.createElement("span");
     element.textContent = value;
     return element.innerHTML;
 }
 
+/** Hiển thị thông báo phản hồi (thành công hoặc lỗi) trên trang thông báo. */
 function showNotificationMessage(message, type) {
     const element = document.getElementById("notificationMessage");
 

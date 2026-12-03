@@ -21,13 +21,17 @@ public class AdminOrderController {
         this.orderService = orderService;
     }
 
-    // GET: Tất cả đơn hàng
+    /**
+     * Trả về toàn bộ danh sách đơn hàng cho trang quản trị thông qua OrderService.
+     */
     @GetMapping
     public ResponseEntity<?> getAllOrders() {
         return ResponseEntity.ok(orderService.getAllOrders());
     }
 
-    // GET: Chi tiết đơn hàng
+    /**
+     * Lấy chi tiết một đơn hàng theo ID; trả về 404 Not Found nếu không tìm thấy.
+     */
     @GetMapping("/{orderId}")
     public ResponseEntity<?> getOrderById(
             @PathVariable Long orderId) {
@@ -42,7 +46,9 @@ public class AdminOrderController {
         }
     }
 
-    // GET: Tìm kiếm đơn hàng
+    /**
+     * Tìm kiếm đơn hàng theo từ khóa (mã đơn, tên người dùng hoặc địa chỉ giao hàng).
+     */
     @GetMapping("/search")
     public ResponseEntity<List<OrderResponse>> searchOrders(
             @RequestParam String keyword) {
@@ -52,7 +58,9 @@ public class AdminOrderController {
         );
     }
 
-    // GET: Lọc theo trạng thái
+    /**
+     * Lọc danh sách đơn hàng theo trạng thái; trả về 400 Bad Request nếu trạng thái không hợp lệ.
+     */
     @GetMapping("/status/{status}")
     public ResponseEntity<?> getOrdersByStatus(
             @PathVariable String status) {
@@ -67,7 +75,10 @@ public class AdminOrderController {
         }
     }
 
-    // PUT: Cập nhật trạng thái đơn hàng
+    /**
+     * Cập nhật trạng thái đơn hàng từ request body; trả về 404 nếu không thấy đơn
+     * hoặc 400 nếu chuyển trạng thái không hợp lệ.
+     */
     @PutMapping("/{orderId}/status")
     public ResponseEntity<?> updateOrderStatus(
             @PathVariable Long orderId,

@@ -25,11 +25,13 @@ public class ProductServiceImpl implements ProductService {
         this.productCatalogProcedureRepository = productCatalogProcedureRepository;
     }
 
+    /** Lấy toàn bộ danh sách sản phẩm trong hệ thống. */
     @Override
     public List<Product> getAllProducts() {
         return productRepository.findAll();
     }
 
+    /** Tìm sản phẩm theo ID, ném ngoại lệ nếu không tồn tại. */
     @Override
     public Product getProductById(Long id) {
         return productRepository.findById(id)
@@ -38,11 +40,16 @@ public class ProductServiceImpl implements ProductService {
                 );
     }
 
+    /** Lấy danh sách sản phẩm thuộc về một danh mục. */
     @Override
     public List<Product> getProductsByCategory(Long categoryId) {
         return productRepository.findByCategoryId(categoryId);
     }
 
+    /**
+     * Tìm kiếm và lọc tất cả sản phẩm theo từ khóa, danh mục và khoảng giá
+     * (kiểm tra hợp lệ khoảng giá và chuẩn hóa từ khóa trước khi truy vấn).
+     */
     @Override
     public List<Product> searchAndFilter(
             String keyword,
@@ -61,12 +68,14 @@ public class ProductServiceImpl implements ProductService {
         );
     }
 
+    /** Tìm kiếm sản phẩm có tên chứa từ khóa (không phân biệt hoa thường). */
     @Override
     public List<Product> searchProducts(String keyword) {
         return productRepository
                 .findByNameContainingIgnoreCase(keyword);
     }
 
+    /** Lọc sản phẩm có giá nằm trong khoảng [minPrice, maxPrice]. */
     @Override
     public List<Product> filterProducts(
             BigDecimal minPrice,
@@ -78,11 +87,13 @@ public class ProductServiceImpl implements ProductService {
         );
     }
 
+    /** Lưu sản phẩm mới xuống cơ sở dữ liệu. */
     @Override
     public Product addProduct(Product product) {
         return productRepository.save(product);
     }
 
+    /** Cập nhật các thuộc tính cơ bản của sản phẩm theo ID và lưu lại. */
     @Override
     public Product updateProduct(Long id, Product product) {
 
@@ -97,6 +108,7 @@ public class ProductServiceImpl implements ProductService {
         return productRepository.save(existingProduct);
     }
 
+    /** Xóa sản phẩm theo ID sau khi xác nhận sản phẩm tồn tại. */
     @Override
     public void deleteProduct(Long id) {
         Product product = getProductById(id);
@@ -118,7 +130,10 @@ public class ProductServiceImpl implements ProductService {
         );
     }
 
-    // Tìm kiếm và lọc sản phẩm đang bán.
+    /**
+     * Tìm kiếm và lọc các sản phẩm ACTIVE bằng cách gọi stored procedure
+     * qua ProductCatalogProcedureRepository.
+     */
     @Override
     public List<Product> searchAndFilterActive(
             String keyword,
@@ -169,7 +184,9 @@ public class ProductServiceImpl implements ProductService {
         );
     }
 
-    // Chuẩn hóa từ khóa tìm kiếm.
+    /**
+     * Chuẩn hóa từ khóa tìm kiếm: cắt khoảng trắng hai đầu và đổi chuỗi rỗng thành null.
+     */
     private String normalizeKeyword(String keyword) {
 
         if (keyword != null) {
@@ -183,7 +200,9 @@ public class ProductServiceImpl implements ProductService {
         return keyword;
     }
 
-    // Kiểm tra điều kiện lọc giá.
+    /**
+     * Kiểm tra tính hợp lệ của khoảng giá (không âm và minPrice <= maxPrice).
+     */
     private void validatePriceRange(
             BigDecimal minPrice,
             BigDecimal maxPrice) {

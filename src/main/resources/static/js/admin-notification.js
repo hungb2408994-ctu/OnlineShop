@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const API = "/api/notifications";
 
+  /** Gửi request API thông báo (tự động ném lỗi nếu HTTP không thành công và xử lý 204). */
   async function apiRequest(url, options = {}) {
     const response = await fetch(url, {
       ...options,
@@ -30,6 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return response.json();
   }
 
+  /** Gọi API đếm thông báo chưa đọc và cập nhật số hiển thị trên chuông. */
   async function loadUnreadCount() {
     try {
       const count = Number(await apiRequest(`${API}/unread-count`)) || 0;
@@ -41,10 +43,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  /** Định dạng thời gian thông báo theo chuẩn Việt Nam. */
   function formatDate(dateString) {
     return new Date(dateString).toLocaleString("vi-VN");
   }
 
+  /** Render danh sách thông báo trong panel chuông và gắn sự kiện đánh dấu đã đọc khi click. */
   function renderNotifications(notifications) {
     list.replaceChildren();
 
@@ -109,6 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /** Tải danh sách thông báo từ API rồi hiển thị vào panel. */
   async function loadNotifications() {
     try {
       const notifications = await apiRequest(API);

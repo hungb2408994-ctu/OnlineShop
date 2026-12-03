@@ -12,6 +12,7 @@ const productForm = document.getElementById("productForm");
 // 0. QUẢN LÝ DANH MỤC
 // ==============================
 
+/** Tải danh sách danh mục từ API để đổ vào dropdown chọn danh mục và tạo map tra cứu nhanh. */
 async function loadCategories() {
     const categorySelect = document.getElementById("productCategoryId");
 
@@ -56,6 +57,7 @@ let editingProductId = null;
 // 1. HIỂN THỊ DANH SÁCH SẢN PHẨM
 // ==============================
 
+/** Gọi API lấy toàn bộ sản phẩm rồi truyền sang displayProducts để render bảng. */
 async function loadProducts() {
     try {
         const response = await fetch(API_URL);
@@ -78,6 +80,7 @@ async function loadProducts() {
     }
 }
 
+/** Dựng các hàng bảng sản phẩm kèm tên danh mục tra từ categoryMap và nút Sửa/Xóa. */
 function displayProducts(products) {
     tableBody.innerHTML = "";
 
@@ -134,6 +137,7 @@ function displayProducts(products) {
 // 2. TÌM KIẾM SẢN PHẨM
 // ==============================
 
+/** Tìm kiếm sản phẩm theo từ khóa qua API (hoặc tải lại toàn bộ nếu ô tìm kiếm rỗng). */
 async function searchProducts(keyword) {
     try {
         if (!keyword.trim()) {
@@ -161,6 +165,7 @@ async function searchProducts(keyword) {
 // 3. LỌC SẢN PHẨM THEO GIÁ
 // ==============================
 
+/** Kiểm tra khoảng giá hợp lệ rồi gọi API lọc sản phẩm theo giá min/max. */
 async function filterProducts() {
     const minPrice = document.getElementById("minPrice").value;
     const maxPrice = document.getElementById("maxPrice").value;
@@ -205,10 +210,12 @@ async function filterProducts() {
 // 4. MỞ VÀ ĐÓNG MODAL
 // ==============================
 
+/** Hiển thị modal thêm/sửa sản phẩm. */
 function openModal() {
     productModal.classList.remove("hidden");
 }
 
+/** Đóng modal sản phẩm, reset form và xóa trạng thái editingProductId. */
 function closeModal() {
     productModal.classList.add("hidden");
     productForm.reset();
@@ -265,6 +272,7 @@ function editProduct(product) {
 // 5. LẤY VÀ KIỂM TRA DỮ LIỆU FORM
 // ==============================
 
+/** Đọc và kiểm tra hợp lệ dữ liệu sản phẩm từ form trước khi gửi lên server. */
 function getProductFormData() {
     const name = document.getElementById("productName").value.trim();
     const description = document.getElementById("productDescription").value.trim();
@@ -315,6 +323,7 @@ function getProductFormData() {
 // 6. THÊM / CẬP NHẬT SẢN PHẨM
 // ==============================
 
+/** Gửi POST (thêm mới) hoặc PUT (cập nhật) sản phẩm tùy theo editingProductId rồi tải lại bảng. */
 async function saveProduct(event) {
     event.preventDefault();
 
@@ -363,6 +372,7 @@ async function saveProduct(event) {
 // 7. XÓA SẢN PHẨM
 // ==============================
 
+/** Xác nhận và gọi API DELETE xóa sản phẩm theo ID rồi tải lại danh sách. */
 async function deleteProduct(id) {
     if (!confirm("Bạn có chắc chắn muốn xóa sản phẩm này?")) {
         return;
@@ -441,6 +451,7 @@ document.addEventListener("keydown", event => {
 // 9. KHỞI ĐỘNG
 // ==============================
 
+/** Khởi tạo trang quản trị sản phẩm: tải danh mục trước để map tên, sau đó tải sản phẩm. */
 async function initializeAdmin() {
     await loadCategories();
     await loadProducts();

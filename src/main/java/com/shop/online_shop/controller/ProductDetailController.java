@@ -25,6 +25,10 @@ public class ProductDetailController {
         this.productModelRepository = productModelRepository;
     }
 
+    /**
+     * Hiển thị trang chi tiết sản phẩm: kiểm tra sản phẩm tồn tại và đang ở trạng thái ACTIVE,
+     * nếu thuộc dòng sản phẩm (ProductModel) thì nạp thêm các biến thể ACTIVE cùng dòng để người dùng chọn.
+     */
     @GetMapping("/products/{id}")
     public String productDetail(
             @PathVariable Long id,
